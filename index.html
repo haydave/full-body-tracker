@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Full Body A/B — Workout Tracker</title>
+  <title>Full Body — Workout & Progress Tracker</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -19,6 +19,10 @@
       --green-soft: rgba(34, 197, 94, 0.16);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.16);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.16);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.16);
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.16);
       --radius: 14px;
@@ -38,9 +42,9 @@
     }
 
     .app {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 14px 14px 110px;
+      padding: 14px 14px 115px;
     }
 
     /* Header */
@@ -87,8 +91,8 @@
     /* Tabs */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
       background: var(--surface);
       padding: 5px;
       border-radius: 12px;
@@ -100,12 +104,15 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 9px 8px;
+      padding: 9px 4px;
       border-radius: 9px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tab-btn.active {
@@ -123,14 +130,31 @@
       box-shadow: var(--shadow);
     }
 
+    .workout-selector-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .selector-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
     .ab-switch {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
       gap: 8px;
       margin-bottom: 12px;
     }
 
     .ab-btn {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -138,10 +162,11 @@
       background: var(--surface-2);
       border: 1.5px solid var(--border);
       border-radius: 11px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       color: var(--text);
       cursor: pointer;
       text-align: left;
+      transition: border-color 0.15s, background 0.15s;
     }
 
     .ab-btn.active {
@@ -150,25 +175,41 @@
     }
 
     .ab-btn-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
+      width: 100%;
     }
 
     .ab-btn-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .ab-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
     }
 
     .next-badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 999px;
       background: var(--green-soft);
       color: var(--green);
+    }
+
+    .custom-badge {
+      background: var(--purple-soft);
+      color: #d8b4fe;
+    }
+
+    .new-badge {
+      background: var(--cyan-soft);
+      color: #67e8f9;
     }
 
     .progress-row {
@@ -178,6 +219,8 @@
       font-size: 12.5px;
       color: var(--text-muted);
       margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .progress-bar {
@@ -321,6 +364,11 @@
     .badge-up {
       background: var(--amber-soft);
       color: #fbbf24;
+    }
+
+    .badge-pr {
+      background: var(--green-soft);
+      color: #4ade80;
     }
 
     .badge-prev {
@@ -499,6 +547,7 @@
     .mini-actions {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .mini-btn {
@@ -510,6 +559,11 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+    }
+    .mini-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #8ab4ff;
     }
 
     .note-input {
@@ -550,6 +604,11 @@
     }
     .btn-primary:active { transform: scale(0.99); }
 
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
     .btn-secondary-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -579,7 +638,7 @@
       bottom: 12px;
       transform: translateX(-50%);
       width: calc(100% - 24px);
-      max-width: 736px;
+      max-width: 756px;
       background: rgba(19, 26, 38, 0.96);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
@@ -632,7 +691,7 @@
       color: #8ab4ff;
     }
 
-    /* History & Guide views */
+    /* Cards, Progress, History, Guide */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -644,6 +703,169 @@
     .card h2, .card h3 {
       margin: 0 0 10px;
       font-size: 16px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 11px;
+    }
+
+    .kpi-val {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .kpi-delta {
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .delta-up { color: var(--green); }
+    .delta-down { color: var(--amber); }
+
+    /* Activity Heatmap */
+    .heatmap-wrap {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(7, 14px);
+      gap: 4px;
+      width: max-content;
+    }
+
+    .hm-cell {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .hm-cell.type-A { background: #3b82f6; border-color: #60a5fa; }
+    .hm-cell.type-B { background: #22c55e; border-color: #4ade80; }
+    .hm-cell.type-C { background: #a855f7; border-color: #c084fc; }
+    .hm-cell.type-D { background: #f59e0b; border-color: #fbbf24; }
+    .hm-cell.type-E { background: #06b6d4; border-color: #22d3ee; }
+    .hm-cell.type-custom { background: #ec4899; border-color: #f472b6; }
+    .hm-cell.today { outline: 2px solid #fff; outline-offset: 1px; }
+
+    .hm-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .hm-leg-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hm-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Charts & Selects */
+    .form-select, .form-input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 9px 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+    }
+    .form-select:focus, .form-input:focus { border-color: var(--accent); }
+
+    .metric-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+
+    .chart-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px 6px;
+      margin-bottom: 10px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 185px;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-point-info {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: var(--surface-3);
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prog-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .prog-log-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12.5px;
     }
 
     .rule-list {
@@ -672,6 +894,13 @@
       font-weight: 700;
       color: var(--text-muted);
       background: var(--surface-3);
+    }
+
+    .hist-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
     }
 
     .hist-item {
@@ -704,9 +933,72 @@
 
     .empty-state {
       text-align: center;
-      padding: 28px 16px;
+      padding: 24px 16px;
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13.5px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    @media (min-width: 560px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 { margin: 0; font-size: 16px; }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
     }
 
     .hidden { display: none !important; }
@@ -726,8 +1018,8 @@
   <div class="app">
     <header class="header">
       <div class="title-wrap">
-        <h1 data-i18n="appTitle">Full Body A/B</h1>
-        <div class="subtitle" data-i18n="appSubtitle">Пн / Ср / Пт • Автосохранение в браузере</div>
+        <h1 data-i18n="appTitle">Full Body Tracker</h1>
+        <div class="subtitle" data-i18n="appSubtitle">Тренировки A/B/C/D/E + прогресс и свои программы</div>
       </div>
       <div class="header-actions">
         <button class="pill-btn" id="langToggle">EN</button>
@@ -741,6 +1033,7 @@
 
     <nav class="tabs">
       <button class="tab-btn active" data-tab="workout" data-i18n="tabWorkout">Тренировка</button>
+      <button class="tab-btn" data-tab="progress" data-i18n="tabProgress">Прогресс</button>
       <button class="tab-btn" data-tab="history" data-i18n="tabHistory">История</button>
       <button class="tab-btn" data-tab="guide" data-i18n="tabGuide">Программа</button>
     </nav>
@@ -748,25 +1041,18 @@
     <!-- WORKOUT VIEW -->
     <section id="view-workout">
       <div class="top-panel">
-        <div class="ab-switch">
-          <button class="ab-btn active" id="btnWorkoutA">
-            <div class="ab-btn-title">
-              <span data-i18n="workoutA">Тренировка A</span>
-              <span class="next-badge hidden" id="nextBadgeA" data-i18n="nextTag">Следующая</span>
-            </div>
-            <div class="ab-btn-sub" data-i18n="workoutASub">8 упражнений • 21 подход</div>
-          </button>
-          <button class="ab-btn" id="btnWorkoutB">
-            <div class="ab-btn-title">
-              <span data-i18n="workoutB">Тренировка B</span>
-              <span class="next-badge hidden" id="nextBadgeB" data-i18n="nextTag">Следующая</span>
-            </div>
-            <div class="ab-btn-sub" data-i18n="workoutBSub">9 упражнений • 22 подхода</div>
-          </button>
+        <div class="workout-selector-head">
+          <span class="selector-label" data-i18n="selectWorkoutLabel">Выбор тренировки</span>
+          <div style="display:flex;gap:6px;">
+            <button class="mini-btn" id="openNewWorkoutBtn" data-i18n="newWorkoutBtn">+ Новая тренировка</button>
+          </div>
         </div>
+
+        <div class="ab-switch" id="workoutSwitch"></div>
 
         <div class="progress-row">
           <span id="progressText">0 / 0 подходов</span>
+          <span id="sessionDurationText" style="color:#8ab4ff;"></span>
           <span id="volumeText">Тоннаж: 0 кг</span>
         </div>
         <div class="progress-bar">
@@ -791,11 +1077,63 @@
       <div class="exercise-list" id="exerciseList"></div>
 
       <div class="finish-card">
+        <div style="display:flex;gap:8px;">
+          <button class="btn-secondary" id="openAddExBtn" style="flex:1;" data-i18n="addExerciseBtn">+ Добавить упражнение</button>
+          <button class="btn-secondary btn-danger hidden" id="deleteCustomWorkoutBtn" data-i18n="deleteWorkoutBtn">Удалить тренировку</button>
+        </div>
         <button class="btn-primary" id="finishWorkoutBtn" data-i18n="finishBtn">Завершить и сохранить тренировку</button>
         <div class="btn-secondary-row">
           <button class="btn-secondary" id="checkAllBtn" data-i18n="markAllBtn">Отметить все подходы</button>
           <button class="btn-secondary btn-danger" id="resetCurrentBtn" data-i18n="resetSessionBtn">Сбросить текущую</button>
         </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS VIEW -->
+    <section id="view-progress" class="hidden">
+      <div class="kpi-grid" id="progressKpis"></div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <h2 style="margin:0;" data-i18n="activityTitle">Календарь тренировок (12 недель)</h2>
+          <span id="streakLabel" class="badge badge-pr"></span>
+        </div>
+        <div class="heatmap-wrap">
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+        </div>
+        <div class="hm-legend" id="heatmapLegend"></div>
+        <div id="heatmapTip" class="chart-point-info hidden" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="exProgressTitle">Прогресс по упражнениям</h2>
+        <select class="form-select" id="progExSelect"></select>
+        <div class="metric-tabs" id="progMetricTabs">
+          <button class="mini-btn active" data-metric="maxWeight" data-i18n="metricMaxWeight">Макс. вес</button>
+          <button class="mini-btn" data-metric="est1rm" data-i18n="metricEst1rm">Расч. 1ПМ</button>
+          <button class="mini-btn" data-metric="volume" data-i18n="metricVolume">Тоннаж</button>
+          <button class="mini-btn" data-metric="totalReps" data-i18n="metricReps">Повторения</button>
+        </div>
+        <div id="progExSummary" class="kpi-grid" style="margin-bottom:10px;"></div>
+        <div class="chart-box" id="progChartBox"></div>
+        <div id="progExHistory" class="prog-log-list"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="bodyTrackTitle">Вес тела и заметки прогресса</h2>
+        <div class="form-row-2" style="margin-bottom:8px;">
+          <div>
+            <label class="field-label" data-i18n="bodyWeightLabel">Вес тела (кг)</label>
+            <input type="number" step="0.1" min="20" max="300" inputmode="decimal" class="form-input" id="bodyWeightInput" placeholder="78.5" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="bodyNoteLabel">Заметка (опционально)</label>
+            <input type="text" class="form-input" id="bodyNoteInput" placeholder="..." />
+          </div>
+        </div>
+        <button class="btn-secondary btn-accent" id="addBodyMetricBtn" style="width:100%;margin-bottom:10px;" data-i18n="saveBodyWeightBtn">Записать вес</button>
+        <div class="chart-box hidden" id="bodyChartBox"></div>
+        <div id="bodyMetricsList" class="prog-log-list"></div>
       </div>
     </section>
 
@@ -809,6 +1147,7 @@
             <button class="mini-btn btn-danger" id="clearHistoryBtn" data-i18n="clearHistBtn">Очистить</button>
           </div>
         </div>
+        <div class="hist-filters" id="historyFilters"></div>
         <input type="file" id="importFile" accept="application/json" class="hidden" />
       </div>
       <div id="historyList"></div>
@@ -817,22 +1156,24 @@
     <!-- GUIDE VIEW -->
     <section id="view-guide" class="hidden">
       <div class="card">
+        <h2 data-i18n="rotationTitle">Чередование тренировок</h2>
+        <p style="margin:0 0 8px;font-size:13px;color:var(--text-muted);" data-i18n="rotationSub">Выберите, какие тренировки подсказывать по кругу после завершения:</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="rotationModeBtns">
+          <button class="mini-btn" data-rot="AB">A ↔ B</button>
+          <button class="mini-btn" data-rot="ABC">A → B → C</button>
+          <button class="mini-btn" data-rot="ABCD">A → B → C → D</button>
+          <button class="mini-btn" data-rot="ABCDE">A → B → C → D → E</button>
+        </div>
+      </div>
+
+      <div class="card">
         <h2 data-i18n="rulesTitle">Правила программы</h2>
         <ul class="rule-list" id="rulesList"></ul>
       </div>
 
       <div class="card">
         <h2 data-i18n="schedTitle">Чередование тренировок (4 недели)</h2>
-        <div class="sched-grid">
-          <div class="sched-cell sched-head" data-i18n="colWeek">Неделя</div>
-          <div class="sched-cell sched-head" data-i18n="colMon">Пн</div>
-          <div class="sched-cell sched-head" data-i18n="colWed">Ср</div>
-          <div class="sched-cell sched-head" data-i18n="colFri">Пт</div>
-          <div class="sched-cell">1</div><div class="sched-cell">A</div><div class="sched-cell">B</div><div class="sched-cell">A</div>
-          <div class="sched-cell">2</div><div class="sched-cell">B</div><div class="sched-cell">A</div><div class="sched-cell">B</div>
-          <div class="sched-cell">3</div><div class="sched-cell">A</div><div class="sched-cell">B</div><div class="sched-cell">A</div>
-          <div class="sched-cell">4</div><div class="sched-cell">B</div><div class="sched-cell">A</div><div class="sched-cell">B</div>
-        </div>
+        <div class="sched-grid" id="schedGrid"></div>
       </div>
 
       <div class="card">
@@ -843,6 +1184,72 @@
     </section>
   </div>
 
+  <!-- MODAL: NEW WORKOUT -->
+  <div class="modal-backdrop hidden" id="newWorkoutModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="newWorkoutModalTitle">Новая тренировка</h3>
+        <button class="mini-btn" id="closeNewWorkoutModal">✕</button>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label class="field-label" data-i18n="workoutNameLabel">Название (например: Руки и плечи)</label>
+          <input type="text" class="form-input" id="newWorkoutName" />
+        </div>
+        <div>
+          <label class="field-label" data-i18n="workoutDescLabel">Описание / фокус</label>
+          <input type="text" class="form-input" id="newWorkoutDesc" />
+        </div>
+        <button class="btn-primary" id="createWorkoutSaveBtn" data-i18n="createWorkoutBtn">Создать тренировку</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD EXERCISE -->
+  <div class="modal-backdrop hidden" id="addExModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="addExModalTitle">Добавить упражнение</h3>
+        <button class="mini-btn" id="closeAddExModal">✕</button>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label class="field-label" data-i18n="exNameLabel">Название упражнения</label>
+          <input type="text" class="form-input" id="addExName" />
+        </div>
+        <div class="form-row-3">
+          <div>
+            <label class="field-label" data-i18n="exSetsLabel">Подходов</label>
+            <input type="number" class="form-input" id="addExSets" value="3" min="1" max="12" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="exMinRepsLabel">От повт.</label>
+            <input type="number" class="form-input" id="addExMinReps" value="8" min="1" max="200" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="exMaxRepsLabel">До повт.</label>
+            <input type="number" class="form-input" id="addExMaxReps" value="12" min="1" max="200" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" data-i18n="exRestLabel">Отдых (сек)</label>
+            <input type="number" class="form-input" id="addExRest" value="120" min="15" max="600" step="15" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="exMusclesLabel">Целевые мышцы</label>
+            <input type="text" class="form-input" id="addExMuscles" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label" data-i18n="exDescLabel">Техника / подсказка</label>
+          <input type="text" class="form-input" id="addExDesc" />
+        </div>
+        <button class="btn-primary" id="saveAddExBtn" data-i18n="saveExBtn">Добавить в тренировку</button>
+      </div>
+    </div>
+  </div>
+
   <!-- STICKY REST TIMER -->
   <div class="timer-bar">
     <div class="timer-left">
@@ -851,6 +1258,7 @@
       <button class="pill-btn" id="timerReset">↺</button>
     </div>
     <div class="timer-presets">
+      <button class="timer-chip" data-sec="60">1:00</button>
       <button class="timer-chip" data-sec="90">1:30</button>
       <button class="timer-chip" data-sec="120">2:00</button>
       <button class="timer-chip" data-sec="150">2:30</button>
@@ -861,184 +1269,424 @@
   <script>
     var jsBannerEl = document.getElementById("jsBanner");
     if (jsBannerEl) jsBannerEl.style.display = "none";
+
+    // IMPORTANT: Keep exact same STORAGE_KEY so existing registered progress is never lost
     const STORAGE_KEY = "fullbody_ab_tracker_v1";
+    const BACKUP_MIGRATION_KEY = "fullbody_ab_tracker_v1_backup_pre_v2";
+
     function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
+    // Keep exact IDs a1..a8 and b1..b9 for 100% compatibility with existing progress,
+    // plus new workouts C, D, E.
     const PROGRAM = {
       A: [
         {
           id: "a1",
           name: "Жим ногами в тренажёре",
-          sets: 3,
-          minReps: 8,
-          maxReps: 12,
-          restSec: 150,
+          nameEn: "Machine Leg Press",
+          sets: 3, minReps: 8, maxReps: 12, restSec: 150,
           muscles: "Квадрицепс, ягодицы, бицепс бедра",
-          desc: "Стопы примерно на ширине плеч. Плавно опускайте платформу, затем выжимайте её без резкого разгибания коленей."
+          musclesEn: "Quads, glutes, hamstrings",
+          desc: "Стопы примерно на ширине плеч. Плавно опускайте платформу, затем выжимайте её без резкого разгибания коленей.",
+          descEn: "Feet about shoulder-width apart. Lower smoothly and press without locking out knees."
         },
         {
           id: "a2",
           name: "Жим от груди в тренажёре",
-          sets: 3,
-          minReps: 8,
-          maxReps: 12,
-          restSec: 120,
+          nameEn: "Machine Chest Press",
+          sets: 3, minReps: 8, maxReps: 12, restSec: 120,
           muscles: "Грудь, трицепс, передняя дельта",
-          desc: "Рукоятки примерно на уровне середины груди. Выжимайте вперёд и контролируемо возвращайте назад."
+          musclesEn: "Chest, triceps, front delts",
+          desc: "Рукоятки примерно на уровне середины груди. Выжимайте вперёд и контролируемо возвращайте назад.",
+          descEn: "Handles at mid-chest level. Press forward and return under control."
         },
         {
           id: "a3",
           name: "Тяга верхнего блока к груди",
-          sets: 3,
-          minReps: 8,
-          maxReps: 12,
-          restSec: 120,
+          nameEn: "Lat Pulldown to Chest",
+          sets: 3, minReps: 8, maxReps: 12, restSec: 120,
           muscles: "Широчайшие, бицепс, верх спины",
-          desc: "Тяните перекладину к верхней части груди, направляя локти вниз. Не тяните за голову и не раскачивайтесь."
+          musclesEn: "Lats, biceps, upper back",
+          desc: "Тяните перекладину к верхней части груди, направляя локти вниз. Не тяните за голову и не раскачивайтесь.",
+          descEn: "Pull bar to upper chest driving elbows down. Avoid pulling behind the neck or swinging."
         },
         {
           id: "a4",
           name: "Сгибание ног в тренажёре",
-          sets: 2,
-          minReps: 10,
-          maxReps: 15,
-          restSec: 90,
+          nameEn: "Seated / Lying Leg Curl",
+          sets: 2, minReps: 10, maxReps: 15, restSec: 90,
           muscles: "Бицепс бедра, задняя поверхность ноги",
-          desc: "Сгибайте ноги против сопротивления, двигаясь плавно и без рывков."
+          musclesEn: "Hamstrings",
+          desc: "Сгибайте ноги против сопротивления, двигаясь плавно и без рывков.",
+          descEn: "Curl smoothly under control without jerking."
         },
         {
           id: "a5",
           name: "Горизонтальная тяга",
-          sets: 3,
-          minReps: 8,
-          maxReps: 12,
-          restSec: 120,
+          nameEn: "Seated Cable Row",
+          sets: 3, minReps: 8, maxReps: 12, restSec: 120,
           muscles: "Средняя часть спины, ромбовидные, задняя дельта, бицепс",
-          desc: "Тяните рукоятку к животу, контролируя движение и слегка сводя лопатки."
+          musclesEn: "Mid-back, rhomboids, rear delts, biceps",
+          desc: "Тяните рукоятку к животу, контролируя движение и слегка сводя лопатки.",
+          descEn: "Pull handle toward your torso while squeezing shoulder blades slightly."
         },
         {
           id: "a6",
           name: "Разведение рук в стороны с гантелями",
-          sets: 3,
-          minReps: 12,
-          maxReps: 15,
-          restSec: 90,
+          nameEn: "Dumbbell Lateral Raise",
+          sets: 3, minReps: 12, maxReps: 15, restSec: 90,
           muscles: "Средняя дельта (ширина плеч)",
-          desc: "Ключевое упражнение для визуальной ширины плеч. Лёгкие гантели, слегка согнутые локти, подъём примерно до уровня плеч без раскачивания."
+          musclesEn: "Side delts",
+          desc: "Ключевое упражнение для визуальной ширины плеч. Лёгкие гантели, слегка согнутые локти, подъём примерно до уровня плеч без раскачивания.",
+          descEn: "Light dumbbells, soft elbows, raise to shoulder level without body swing."
         },
         {
           id: "a7",
           name: "Обратная бабочка / Reverse Pec Deck",
-          sets: 2,
-          minReps: 12,
-          maxReps: 15,
-          restSec: 90,
+          nameEn: "Reverse Pec Deck",
+          sets: 2, minReps: 12, maxReps: 15, restSec: 90,
           muscles: "Задняя дельта и верх спины",
-          desc: "В тренажёре «бабочка» сядьте лицом к спинке и разводите рукоятки назад, сохраняя контроль."
+          musclesEn: "Rear delts, upper back",
+          desc: "В тренажёре «бабочка» сядьте лицом к спинке и разводите рукоятки назад, сохраняя контроль.",
+          descEn: "Face the pad and sweep handles back smoothly with rear delts."
         },
         {
           id: "a8",
           name: "Пресс",
-          sets: 2,
-          minReps: 10,
-          maxReps: 15,
-          restSec: 90,
+          nameEn: "Abdominal Crunch / Machine",
+          sets: 2, minReps: 10, maxReps: 15, restSec: 90,
           muscles: "Мышцы живота",
-          desc: "Используйте удобный тренажёр или другое контролируемое упражнение на пресс."
+          musclesEn: "Abs / Core",
+          desc: "Используйте удобный тренажёр или другое контролируемое упражнение на пресс.",
+          descEn: "Use a comfortable ab machine or controlled crunch variation."
         }
       ],
       B: [
         {
           id: "b1",
           name: "Жим ногами в тренажёре",
-          sets: 3,
-          minReps: 8,
-          maxReps: 12,
-          restSec: 150,
+          nameEn: "Machine Leg Press",
+          sets: 3, minReps: 8, maxReps: 12, restSec: 150,
           muscles: "Квадрицепс, ягодицы, задняя поверхность бедра",
-          desc: "Контролируемая амплитуда, без отрыва таза от сиденья."
+          musclesEn: "Quads, glutes, hamstrings",
+          desc: "Контролируемая амплитуда, без отрыва таза от сиденья.",
+          descEn: "Controlled depth without lifting hips off the seat."
         },
         {
           id: "b2",
           name: "Наклонный жим от груди в тренажёре",
-          sets: 3,
-          minReps: 8,
-          maxReps: 12,
-          restSec: 120,
+          nameEn: "Incline Machine Chest Press",
+          sets: 3, minReps: 8, maxReps: 12, restSec: 120,
           muscles: "Верхняя часть груди, передняя дельта, трицепс",
-          desc: "Если такого тренажёра нет, используйте обычный жим от груди."
+          musclesEn: "Upper chest, front delts, triceps",
+          desc: "Если такого тренажёра нет, используйте обычный жим от груди.",
+          descEn: "If unavailable, use a regular chest press or incline dumbbell press."
         },
         {
           id: "b3",
           name: "Тяга верхнего блока нейтральным хватом",
-          sets: 3,
-          minReps: 8,
-          maxReps: 12,
-          restSec: 120,
+          nameEn: "Neutral-Grip Lat Pulldown",
+          sets: 3, minReps: 8, maxReps: 12, restSec: 120,
           muscles: "Широчайшие и бицепс",
-          desc: "Используйте нейтральную рукоятку, тяните её к верхней части груди, не раскачивая корпус."
+          musclesEn: "Lats, biceps",
+          desc: "Используйте нейтральную рукоятку, тяните её к верхней части груди, не раскачивая корпус.",
+          descEn: "Use a neutral attachment and pull to upper chest without swinging."
         },
         {
           id: "b4",
           name: "Разгибание ног в тренажёре",
-          sets: 2,
-          minReps: 10,
-          maxReps: 15,
-          restSec: 90,
+          nameEn: "Leg Extension",
+          sets: 2, minReps: 10, maxReps: 15, restSec: 90,
           muscles: "Квадрицепс",
-          desc: "Сидя в тренажёре, разгибайте ноги вперёд плавно, без рывка."
+          musclesEn: "Quads",
+          desc: "Сидя в тренажёре, разгибайте ноги вперёд плавно, без рывка.",
+          descEn: "Extend smoothly and control the eccentric."
         },
         {
           id: "b5",
           name: "Горизонтальная тяга",
-          sets: 2,
-          minReps: 8,
-          maxReps: 12,
-          restSec: 120,
+          nameEn: "Seated Cable Row (Alt Grip)",
+          sets: 2, minReps: 8, maxReps: 12, restSec: 120,
           muscles: "Средняя часть спины, задняя дельта, бицепс",
-          desc: "Можно использовать другую рукоятку по сравнению с тренировкой A."
+          musclesEn: "Mid-back, rear delts, biceps",
+          desc: "Можно использовать другую рукоятку по сравнению с тренировкой A.",
+          descEn: "Can use a different grip attachment than Workout A."
         },
         {
           id: "b6",
           name: "Разведение рук в стороны",
-          sets: 3,
-          minReps: 12,
-          maxReps: 15,
-          restSec: 90,
+          nameEn: "Lateral Raises",
+          sets: 3, minReps: 12, maxReps: 15, restSec: 90,
           muscles: "Средняя дельта",
-          desc: "Лёгкий/умеренный вес и строгая техника. Не поднимайте вес за счёт корпуса."
+          musclesEn: "Side delts",
+          desc: "Лёгкий/умеренный вес и строгая техника. Не поднимайте вес за счёт корпуса.",
+          descEn: "Light-moderate weight with strict form; avoid body English."
         },
         {
           id: "b7",
           name: "Жим гантелей сидя",
-          sets: 2,
-          minReps: 8,
-          maxReps: 12,
-          restSec: 120,
+          nameEn: "Seated Dumbbell Shoulder Press",
+          sets: 2, minReps: 8, maxReps: 12, restSec: 120,
           muscles: "Передняя и средняя дельта, трицепс",
-          desc: "Сидя, выжимайте гантели вверх от уровня плеч. Не обязательно использовать большой вес."
+          musclesEn: "Front & side delts, triceps",
+          desc: "Сидя, выжимайте гантели вверх от уровня плеч. Не обязательно использовать большой вес.",
+          descEn: "Press dumbbells overhead from shoulder height without over-arching."
         },
         {
           id: "b8",
           name: "Сгибание рук с гантелями",
-          sets: 2,
-          minReps: 10,
-          maxReps: 12,
-          restSec: 90,
+          nameEn: "Dumbbell Bicep Curl",
+          sets: 2, minReps: 10, maxReps: 12, restSec: 90,
           muscles: "Бицепс",
-          desc: "Локти остаются примерно на месте, движение выполняется без раскачивания корпуса."
+          musclesEn: "Biceps",
+          desc: "Локти остаются примерно на месте, движение выполняется без раскачивания корпуса.",
+          descEn: "Keep elbows steady at your sides; curl without swinging."
         },
         {
           id: "b9",
           name: "Разгибание рук на верхнем блоке",
-          sets: 2,
-          minReps: 10,
-          maxReps: 12,
-          restSec: 90,
+          nameEn: "Cable Triceps Pushdown",
+          sets: 2, minReps: 10, maxReps: 12, restSec: 90,
           muscles: "Трицепс",
-          desc: "Локти прижаты к корпусу; разгибайте руки вниз, контролируя обратное движение."
+          musclesEn: "Triceps",
+          desc: "Локти прижаты к корпусу; разгибайте руки вниз, контролируя обратное движение.",
+          descEn: "Keep elbows tucked; extend down smoothly and control the return."
+        }
+      ],
+      C: [
+        {
+          id: "c1",
+          name: "Румынская тяга с гантелями",
+          nameEn: "Dumbbell Romanian Deadlift",
+          sets: 3, minReps: 8, maxReps: 12, restSec: 150,
+          muscles: "Бицепс бедра, ягодицы, разгибатели спины",
+          musclesEn: "Hamstrings, glutes, spinal erectors",
+          desc: "Отводите таз назад с ровной спиной и слегка согнутыми коленями, ведите гантели вдоль ног до растяжения задней поверхности бедра.",
+          descEn: "Hinge at the hips with a flat back and soft knees, keeping dumbbells close to your legs."
+        },
+        {
+          id: "c2",
+          name: "Сведение рук в «Бабочке» (Pec Deck)",
+          nameEn: "Pec Deck Chest Fly",
+          sets: 3, minReps: 10, maxReps: 15, restSec: 90,
+          muscles: "Грудные мышцы, передняя дельта",
+          musclesEn: "Chest, front delts",
+          desc: "Сводите руки перед грудью без сутулости, чувствуя растяжение и сокращение грудных.",
+          descEn: "Bring arms together with chest up, focusing on a stretch and squeeze."
+        },
+        {
+          id: "c3",
+          name: "Тяга гантели одной рукой в упоре",
+          nameEn: "Single-Arm Dumbbell Row",
+          sets: 3, minReps: 8, maxReps: 12, restSec: 120,
+          muscles: "Широчайшие, середина спины, задняя дельта",
+          musclesEn: "Lats, mid-back, rear delts",
+          desc: "Опора коленом и рукой на скамью; тяните гантель к поясу, ведя локоть назад и не скручивая корпус.",
+          descEn: "Brace on a bench and pull dumbbell toward your hip without twisting torso."
+        },
+        {
+          id: "c4",
+          name: "Подъём на носки (Икры)",
+          nameEn: "Standing / Seated Calf Raise",
+          sets: 3, minReps: 12, maxReps: 18, restSec: 75,
+          muscles: "Икроножные и камбаловидная мышцы",
+          musclesEn: "Calves",
+          desc: "Полная амплитуда: небольшая пауза в нижней точке растяжения и в верхней точке пикового сокращения.",
+          descEn: "Full range of motion with a brief pause at the bottom stretch and top squeeze."
+        },
+        {
+          id: "c5",
+          name: "Тяга каната к лицу (Face Pull)",
+          nameEn: "Cable Face Pull",
+          sets: 3, minReps: 12, maxReps: 15, restSec: 90,
+          muscles: "Задняя дельта, ротаторы плеча, верх спины",
+          musclesEn: "Rear delts, rotator cuff, upper back",
+          desc: "Тяните канат к уровню лба/носа, разводя кисти в стороны и отводя локти назад.",
+          descEn: "Pull rope toward forehead while externally rotating shoulders."
+        },
+        {
+          id: "c6",
+          name: "Сгибание рук «Молотки» с гантелями",
+          nameEn: "Dumbbell Hammer Curl",
+          sets: 2, minReps: 10, maxReps: 12, restSec: 90,
+          muscles: "Брахиалис, бицепс, предплечья",
+          musclesEn: "Brachialis, biceps, forearms",
+          desc: "Нейтральный хват (ладони смотрят друг на друга), локти фиксированы у корпуса.",
+          descEn: "Neutral palms-facing grip with steady elbows."
+        },
+        {
+          id: "c7",
+          name: "Разгибание рук из-за головы на блоке",
+          nameEn: "Overhead Cable Triceps Extension",
+          sets: 2, minReps: 10, maxReps: 15, restSec: 90,
+          muscles: "Длинная головка трицепса",
+          musclesEn: "Triceps (long head)",
+          desc: "Используйте канатную рукоятку; держите локти стабильными и хорошо растягивайте трицепс внизу.",
+          descEn: "Use a rope attachment; keep elbows steady and stretch deeply."
+        },
+        {
+          id: "c8",
+          name: "Подъём коленей в упоре / висе",
+          nameEn: "Hanging / Captain's Chair Knee Raise",
+          sets: 2, minReps: 10, maxReps: 15, restSec: 90,
+          muscles: "Прямая и косые мышцы живота",
+          musclesEn: "Lower abs & core",
+          desc: "Подкручивайте таз вверх, а не просто сгибайте бедро. Опускайте ноги под контролем без раскачивания.",
+          descEn: "Curl pelvis upward under control without swinging."
+        }
+      ],
+      D: [
+        {
+          id: "d1",
+          name: "Гоблет-приседания с гантелью",
+          nameEn: "Dumbbell Goblet Squat",
+          sets: 3, minReps: 10, maxReps: 12, restSec: 150,
+          muscles: "Квадрицепс, ягодицы, кор",
+          musclesEn: "Quads, glutes, core",
+          desc: "Держите гантель у груди, корпус ровный, опускайтесь плавно до комфортной глубины.",
+          descEn: "Hold dumbbell at chest height, keep torso upright, squat to comfortable depth."
+        },
+        {
+          id: "d2",
+          name: "Жим гантелей на наклонной скамье",
+          nameEn: "Incline Dumbbell Press",
+          sets: 3, minReps: 8, maxReps: 12, restSec: 120,
+          muscles: "Верх груди, передняя дельта, трицепс",
+          musclesEn: "Upper chest, front delts, triceps",
+          desc: "Угол скамьи 30°. Сведите лопатки, опускайте гантели под углом ~45° в локтях.",
+          descEn: "Set bench to ~30°. Retract shoulder blades and keep elbows around 45°."
+        },
+        {
+          id: "d3",
+          name: "Тяга верхнего блока обратным хватом",
+          nameEn: "Underhand Lat Pulldown",
+          sets: 3, minReps: 8, maxReps: 12, restSec: 120,
+          muscles: "Нижние широчайшие, бицепс",
+          musclesEn: "Lower lats, biceps",
+          desc: "Хват на ширине плеч ладонями к себе; тяните к верхней части груди, опуская плечи вниз.",
+          descEn: "Shoulder-width supinated grip; pull to upper chest keeping shoulders down."
+        },
+        {
+          id: "d4",
+          name: "Гиперэкстензия",
+          nameEn: "Back Extension (45°)",
+          sets: 2, minReps: 12, maxReps: 15, restSec: 90,
+          muscles: "Разгибатели спины, ягодицы, бицепс бедра",
+          musclesEn: "Spinal erectors, glutes, hamstrings",
+          desc: "Опускайтесь с прямой спиной за счёт сгибания в тазу, поднимайтесь до одной линии корпуса и ног без переразгибания.",
+          descEn: "Hinge at the hips without rounding, lift until aligned without hyperextending."
+        },
+        {
+          id: "d5",
+          name: "Жим в тренажёре на плечи",
+          nameEn: "Machine Shoulder Press",
+          sets: 3, minReps: 8, maxReps: 12, restSec: 120,
+          muscles: "Передняя и средняя дельта, трицепс",
+          musclesEn: "Front & side delts, triceps",
+          desc: "Локти слегка впереди линии корпуса, не блокируйте локти жёстко вверху.",
+          descEn: "Keep elbows slightly forward and avoid snapping lockouts."
+        },
+        {
+          id: "d6",
+          name: "Разведение рук в наклоне с гантелями",
+          nameEn: "Bent-Over Dumbbell Rear Delt Fly",
+          sets: 2, minReps: 12, maxReps: 15, restSec: 90,
+          muscles: "Задняя дельта, верх спины",
+          musclesEn: "Rear delts, upper back",
+          desc: "Небольшой наклон корпуса, лёгкий вес, отводите руки в стороны без рывка спиной.",
+          descEn: "Hinge forward with light dumbbells and sweep arms out without torso heave."
+        },
+        {
+          id: "d7",
+          name: "Сгибание рук на скамье Скотта",
+          nameEn: "Preacher Curl (EZ / Machine)",
+          sets: 2, minReps: 10, maxReps: 12, restSec: 90,
+          muscles: "Бицепс",
+          musclesEn: "Biceps",
+          desc: "Плечи плотно прижаты к подушке, внизу не бросайте вес резко.",
+          descEn: "Keep upper arms pressed to pad and control the bottom stretch."
+        },
+        {
+          id: "d8",
+          name: "Скручивания на верхнем блоке («Молитва»)",
+          nameEn: "Cable Rope Crunch",
+          sets: 2, minReps: 12, maxReps: 15, restSec: 75,
+          muscles: "Мышцы живота",
+          musclesEn: "Abs",
+          desc: "Скручивайте именно грудной отдел к тазу, не двигайте тазом назад-вперёд.",
+          descEn: "Flex the spine downward toward your hips without rocking at the hips."
+        }
+      ],
+      E: [
+        {
+          id: "e1",
+          name: "Кардио: дорожка / эллипс / вело (мин)",
+          nameEn: "Zone 2 Cardio: Treadmill / Bike (min)",
+          sets: 1, minReps: 20, maxReps: 30, restSec: 60,
+          muscles: "Выносливость, сердце, восстановление",
+          musclesEn: "Cardio endurance & recovery",
+          desc: "Умеренный темп (пульс ~120–140, можно говорить фразами). Поле «Повт.» используйте для минут, «Кг» — для уровня/наклона.",
+          descEn: "Conversational Zone 2 pace. Log minutes in Reps and resistance/incline in Kg."
+        },
+        {
+          id: "e2",
+          name: "Планка на предплечьях (сек)",
+          nameEn: "Forearm Plank (sec)",
+          sets: 3, minReps: 45, maxReps: 60, restSec: 60,
+          muscles: "Глубокий кор, пресс, стабилизаторы",
+          musclesEn: "Deep core & stabilizers",
+          desc: "Напрягите пресс и ягодицы, не прогибайте поясницу. В «Повт.» указывайте секунды.",
+          descEn: "Brace abs and glutes with a neutral spine. Log seconds in Reps."
+        },
+        {
+          id: "e3",
+          name: "Боковая планка (сек на сторону)",
+          nameEn: "Side Plank (sec / side)",
+          sets: 2, minReps: 30, maxReps: 45, restSec: 60,
+          muscles: "Косые мышцы живота, квадратная мышца поясницы",
+          musclesEn: "Obliques, lateral core",
+          desc: "Локоть строго под плечом, тело в одну линию. В «Повт.» — секунды на сторону.",
+          descEn: "Elbow stacked under shoulder, straight body line. Log seconds per side."
+        },
+        {
+          id: "e4",
+          name: "Ягодичный мостик / Glute Bridge",
+          nameEn: "Glute Bridge",
+          sets: 3, minReps: 12, maxReps: 15, restSec: 75,
+          muscles: "Ягодицы, задняя поверхность бедра",
+          musclesEn: "Glutes, hamstrings",
+          desc: "Пауза 1–2 сек в верхней точке, толкайтесь пятками без переразгибания поясницы.",
+          descEn: "Drive through heels and pause 1–2s at the top without arching lower back."
+        },
+        {
+          id: "e5",
+          name: "«Мёртвый жук» (Dead Bug)",
+          nameEn: "Dead Bug",
+          sets: 3, minReps: 10, maxReps: 12, restSec: 60,
+          muscles: "Глубокие мышцы кора, контроль поясницы",
+          musclesEn: "Deep core, anti-extension",
+          desc: "Прижмите поясницу к полу, медленно опускайте противоположные руку и ногу на выдохе.",
+          descEn: "Keep lower back pressed into floor while extending opposite arm and leg."
+        },
+        {
+          id: "e6",
+          name: "Мобильность и растяжка (мин)",
+          nameEn: "Mobility & Stretching (min)",
+          sets: 2, minReps: 5, maxReps: 10, restSec: 30,
+          muscles: "Грудной отдел, тазобедренные суставы, плечи",
+          musclesEn: "Thoracic spine, hips, shoulders",
+          desc: "Плавные вращения в плечах, «кошка-корова», растяжка сгибателей бедра и грудных.",
+          descEn: "Thoracic rotations, cat-cow, hip flexor & chest stretches."
         }
       ]
+    };
+
+    const BUILTIN_WORKOUT_META = {
+      A: { titleRu: "Тренировка A", titleEn: "Workout A", descRu: "Full Body A • База в тренажёрах", descEn: "Full Body A • Machines", tag: null },
+      B: { titleRu: "Тренировка B", titleEn: "Workout B", descRu: "Full Body B • Верх + руки", descEn: "Full Body B • Upper & Arms", tag: null },
+      C: { titleRu: "Тренировка C", titleEn: "Workout C", descRu: "Full Body C • Задняя цепь и кор", descEn: "Full Body C • Posterior & Core", tag: "NEW" },
+      D: { titleRu: "Тренировка D", titleEn: "Workout D", descRu: "Full Body D • Гантели и блок", descEn: "Full Body D • Dumbbells & Cable", tag: "NEW" },
+      E: { titleRu: "Тренировка E", titleEn: "Workout E", descRu: "Кардио, Кор и Мобильность", descEn: "Cardio, Core & Mobility", tag: "NEW" }
     };
 
     const RULES_RU = [
@@ -1050,22 +1698,36 @@
       "Техника важнее веса: не увеличивать нагрузку ценой раскачивания, сокращения амплитуды или потери контроля."
     ];
 
+    const RULES_EN = [
+      "Warm-up: 5–10 minutes of light cardio before lifting.",
+      "Working sets: Listed sets exclude warm-up sets.",
+      "Intensity: Target around RIR 2–3 (leave 2–3 good reps in reserve).",
+      "Rest: 2–3 min after heavy leg movements; 1.5–2 min for most other exercises.",
+      "Progression: Once you hit the top rep target on all sets with clean form, bump the weight slightly next time.",
+      "Form first: Never add weight at the cost of swinging, half-reps, or losing control."
+    ];
+
     const PROG_RU_1 = "Для упражнения 3 × 8–12 можно начать, например, с 10 / 10 / 9 повторений. Оставьте тот же вес и постепенно дойдите до 12 / 12 / 12. Когда верхняя граница достигнута во всех подходах при хорошей технике и RIR ~2–3, увеличьте вес на небольшой шаг и снова начните с нижней части диапазона.";
     const PROG_RU_2 = "Важно для первых тренировок: после перерыва возможна сильная крепатура. Не тренируйтесь через острую боль или боль в суставе; при выраженной необычной боли, сильном отёке, необычной слабости или тёмной моче нужна медицинская оценка.";
 
+    const PROG_EN_1 = "For a 3 × 8–12 exercise, you might start with 10 / 10 / 9 reps. Keep the same weight until you reach 12 / 12 / 12 cleanly at ~2–3 RIR, then increase the load slightly and rebuild from the bottom of the rep range.";
+    const PROG_EN_2 = "Safety note: Expect soreness when starting or returning after a break. Never train through sharp or joint pain; seek medical care for severe unusual pain, marked swelling, weakness, or dark urine.";
+
     const I18N = {
       ru: {
-        appTitle: "Full Body A/B",
-        appSubtitle: "Пн / Ср / Пт • Сохранение в браузере",
+        appTitle: "Full Body Tracker",
+        appSubtitle: "Тренировки A–E и свои • Прогресс и графики",
         backupBtn: "Бэкап",
         tabWorkout: "Тренировка",
+        tabProgress: "Прогресс",
         tabHistory: "История",
         tabGuide: "Программа",
-        workoutA: "Тренировка A",
-        workoutB: "Тренировка B",
-        workoutASub: "8 упражнений • 21 подход",
-        workoutBSub: "9 упражнений • 22 подхода",
+        selectWorkoutLabel: "Выбор тренировки",
+        newWorkoutBtn: "+ Новая тренировка",
+        addExerciseBtn: "+ Добавить упражнение",
+        deleteWorkoutBtn: "Удалить тренировку",
         nextTag: "Следующая",
+        customTag: "Своя",
         warmupTitle: "Разминка: 5–10 мин лёгкого кардио",
         warmupSub: "Ориентир: RIR 2–3 в рабочих подходах",
         autoTimer: "Авто-таймер",
@@ -1075,6 +1737,8 @@
         historyTitle: "История тренировок",
         importBtn: "Импорт JSON",
         clearHistBtn: "Очистить",
+        rotationTitle: "Режим чередования тренировок",
+        rotationSub: "Выберите цикл, который будет предлагаться после завершения тренировки:",
         rulesTitle: "Правила программы",
         schedTitle: "Чередование тренировок (4 недели)",
         colWeek: "Неделя",
@@ -1092,23 +1756,51 @@
         technique: "Техника и мышцы",
         addSet: "+ Подход",
         delSet: "− Подход",
+        copyLast: "↺ Прошлый",
+        delEx: "Удалить упр.",
         notePh: "Заметка (напр., настройка сиденья, хват)...",
         increaseHint: "↑ Можно поднять вес",
+        newPrHint: "🏆 Новый рекорд!",
         lastPrefix: "Прошлый раз:",
-        emptyHist: "Пока нет завершённых тренировок. Отмечайте подходы и нажмите «Завершить и сохранить тренировку»."
+        emptyHist: "Пока нет завершённых тренировок. Отмечайте подходы и нажмите «Завершить и сохранить тренировку».",
+        activityTitle: "Календарь тренировок (12 недель)",
+        exProgressTitle: "Прогресс по упражнениям",
+        metricMaxWeight: "Макс. вес",
+        metricEst1rm: "Расч. 1ПМ",
+        metricVolume: "Тоннаж",
+        metricReps: "Повторения",
+        bodyTrackTitle: "Вес тела и заметки прогресса",
+        bodyWeightLabel: "Вес тела (кг)",
+        bodyNoteLabel: "Заметка (опционально)",
+        saveBodyWeightBtn: "Записать вес",
+        newWorkoutModalTitle: "Новая тренировка",
+        workoutNameLabel: "Название (например: Руки и плечи)",
+        workoutDescLabel: "Описание / фокус",
+        createWorkoutBtn: "Создать тренировку",
+        addExModalTitle: "Добавить упражнение",
+        exNameLabel: "Название упражнения",
+        exSetsLabel: "Подходов",
+        exMinRepsLabel: "От повт.",
+        exMaxRepsLabel: "До повт.",
+        exRestLabel: "Отдых (сек)",
+        exMusclesLabel: "Целевые мышцы",
+        exDescLabel: "Техника / подсказка",
+        saveExBtn: "Добавить в тренировку"
       },
       en: {
-        appTitle: "Full Body A/B",
-        appSubtitle: "Mon / Wed / Fri • Saved in browser storage",
+        appTitle: "Full Body Tracker",
+        appSubtitle: "Workouts A–E & Custom • Progress & Charts",
         backupBtn: "Backup",
         tabWorkout: "Workout",
+        tabProgress: "Progress",
         tabHistory: "History",
         tabGuide: "Program",
-        workoutA: "Workout A",
-        workoutB: "Workout B",
-        workoutASub: "8 exercises • 21 sets",
-        workoutBSub: "9 exercises • 22 sets",
+        selectWorkoutLabel: "Choose workout",
+        newWorkoutBtn: "+ New workout",
+        addExerciseBtn: "+ Add exercise",
+        deleteWorkoutBtn: "Delete workout",
         nextTag: "Next up",
+        customTag: "Custom",
         warmupTitle: "Warm-up: 5–10 min light cardio",
         warmupSub: "Target intensity: RIR 2–3 on working sets",
         autoTimer: "Auto-timer",
@@ -1118,6 +1810,8 @@
         historyTitle: "Workout History",
         importBtn: "Import JSON",
         clearHistBtn: "Clear",
+        rotationTitle: "Workout Rotation Mode",
+        rotationSub: "Choose which workouts rotate as 'Next up' after finishing:",
         rulesTitle: "Program Rules",
         schedTitle: "4-Week Alternating Schedule",
         colWeek: "Week",
@@ -1135,16 +1829,50 @@
         technique: "Form & muscles",
         addSet: "+ Set",
         delSet: "− Set",
+        copyLast: "↺ Copy last",
+        delEx: "Remove",
         notePh: "Note (e.g., seat pin, grip)...",
         increaseHint: "↑ Ready to add weight",
+        newPrHint: "🏆 New PR!",
         lastPrefix: "Last:",
-        emptyHist: "No completed workouts yet. Log your sets and tap \"Finish & Save Workout\"."
+        emptyHist: "No completed workouts yet. Log your sets and tap \"Finish & Save Workout\".",
+        activityTitle: "Training Consistency (12 weeks)",
+        exProgressTitle: "Exercise Progress",
+        metricMaxWeight: "Max Weight",
+        metricEst1rm: "Est. 1RM",
+        metricVolume: "Volume",
+        metricReps: "Total Reps",
+        bodyTrackTitle: "Body Weight & Progress Notes",
+        bodyWeightLabel: "Body weight (kg)",
+        bodyNoteLabel: "Note (optional)",
+        saveBodyWeightBtn: "Log weight",
+        newWorkoutModalTitle: "Create New Workout",
+        workoutNameLabel: "Workout name (e.g., Arms & Shoulders)",
+        workoutDescLabel: "Description / focus",
+        createWorkoutBtn: "Create workout",
+        addExModalTitle: "Add Exercise",
+        exNameLabel: "Exercise name",
+        exSetsLabel: "Sets",
+        exMinRepsLabel: "Min reps",
+        exMaxRepsLabel: "Max reps",
+        exRestLabel: "Rest (sec)",
+        exMusclesLabel: "Target muscles",
+        exDescLabel: "Form / cue",
+        saveExBtn: "Add to workout"
       }
     };
 
+    function getExText(ex, field) {
+      if (state && state.lang === "en") {
+        const enKey = field + "En";
+        if (ex[enKey]) return ex[enKey];
+      }
+      return ex[field] || "";
+    }
+
     function createDefaultSets(ex) {
-      const midReps = Math.round((ex.minReps + ex.maxReps) / 2);
-      return Array.from({ length: ex.sets }, () => ({
+      const midReps = Math.round(((ex.minReps || 8) + (ex.maxReps || 12)) / 2);
+      return Array.from({ length: ex.sets || 3 }, () => ({
         weight: 0,
         reps: midReps,
         rir: "2",
@@ -1152,9 +1880,9 @@
       }));
     }
 
-    function createDefaultWorkoutState(type) {
+    function createDefaultWorkoutState(exercisesList) {
       const exercises = {};
-      for (const ex of PROGRAM[type]) {
+      for (const ex of exercisesList) {
         exercises[ex.id] = {
           done: false,
           note: "",
@@ -1168,43 +1896,134 @@
       };
     }
 
+    function getExercisesForWorkout(workoutId, customWorkoutsArr, extraExObj) {
+      const base = PROGRAM[workoutId] || [];
+      const customW = (customWorkoutsArr || []).find((w) => w.id === workoutId);
+      const customList = customW ? (customW.exercises || []) : [];
+      const extra = (extraExObj && Array.isArray(extraExObj[workoutId])) ? extraExObj[workoutId] : [];
+      return [...base, ...customList, ...extra];
+    }
+
+    function getAllWorkoutsMeta() {
+      const list = [];
+      ["A", "B", "C", "D", "E"].forEach((id) => {
+        const m = BUILTIN_WORKOUT_META[id];
+        const exList = getExercisesForWorkout(id, state.customWorkouts, state.extraExercises);
+        const totalSets = exList.reduce((acc, e) => acc + (e.sets || 0), 0);
+        list.push({
+          id,
+          isCustom: false,
+          title: state.lang === "en" ? m.titleEn : m.titleRu,
+          desc: state.lang === "en" ? m.descEn : m.descRu,
+          tag: m.tag,
+          exCount: exList.length,
+          setCount: totalSets,
+          exercises: exList
+        });
+      });
+      (state.customWorkouts || []).forEach((cw) => {
+        const exList = getExercisesForWorkout(cw.id, state.customWorkouts, state.extraExercises);
+        const totalSets = exList.reduce((acc, e) => acc + (e.sets || 0), 0);
+        list.push({
+          id: cw.id,
+          isCustom: true,
+          title: cw.name,
+          desc: cw.desc || (state.lang === "en" ? "Custom workout" : "Своя тренировка"),
+          tag: "CUSTOM",
+          exCount: exList.length,
+          setCount: totalSets,
+          exercises: exList
+        });
+      });
+      return list;
+    }
+
     function getDefaultState() {
       return {
         lang: "ru",
         activeTab: "workout",
         activeWorkout: "A",
         suggestedNext: "A",
+        rotationMode: "AB",
         autoTimer: true,
+        customWorkouts: [],
+        extraExercises: {},
+        bodyMetrics: [],
         sessions: {
-          A: createDefaultWorkoutState("A"),
-          B: createDefaultWorkoutState("B")
+          A: createDefaultWorkoutState(PROGRAM.A),
+          B: createDefaultWorkoutState(PROGRAM.B),
+          C: createDefaultWorkoutState(PROGRAM.C),
+          D: createDefaultWorkoutState(PROGRAM.D),
+          E: createDefaultWorkoutState(PROGRAM.E)
         },
         lastPerformance: {},
         history: []
       };
     }
 
+    // Safely migrate & preserve ANY v1 state or backup without losing progress
+    function normalizeState(parsed) {
+      const def = getDefaultState();
+      if (!parsed || typeof parsed !== "object") return def;
+
+      const customWorkouts = Array.isArray(parsed.customWorkouts) ? parsed.customWorkouts : [];
+      const extraExercises = (parsed.extraExercises && typeof parsed.extraExercises === "object") ? parsed.extraExercises : {};
+      const pSess = (parsed.sessions && typeof parsed.sessions === "object") ? parsed.sessions : {};
+
+      const mergedSessions = {};
+      const allWorkoutIds = ["A", "B", "C", "D", "E", ...customWorkouts.map((w) => w.id)];
+
+      for (const wid of allWorkoutIds) {
+        const exList = getExercisesForWorkout(wid, customWorkouts, extraExercises);
+        const defaultSess = createDefaultWorkoutState(exList);
+        const existingSess = pSess[wid] || {};
+        const existingExMap = existingSess.exercises || {};
+        const mergedExMap = {};
+
+        // Keep every existing exercise state intact (never drop user's saved weights/reps/notes/sets!)
+        for (const k of Object.keys(existingExMap)) {
+          mergedExMap[k] = existingExMap[k];
+        }
+        // Add defaults only for exercises not yet present
+        for (const ex of exList) {
+          if (!mergedExMap[ex.id]) {
+            mergedExMap[ex.id] = defaultSess.exercises[ex.id];
+          }
+        }
+
+        mergedSessions[wid] = Object.assign({}, defaultSess, existingSess, {
+          exercises: mergedExMap
+        });
+      }
+
+      const validWorkout = allWorkoutIds.includes(parsed.activeWorkout) ? parsed.activeWorkout : "A";
+      const validTab = ["workout", "progress", "history", "guide"].includes(parsed.activeTab) ? parsed.activeTab : "workout";
+
+      return Object.assign({}, def, parsed, {
+        activeTab: validTab,
+        activeWorkout: validWorkout,
+        rotationMode: parsed.rotationMode || "AB",
+        customWorkouts,
+        extraExercises,
+        bodyMetrics: Array.isArray(parsed.bodyMetrics) ? parsed.bodyMetrics : [],
+        sessions: mergedSessions,
+        lastPerformance: parsed.lastPerformance || {},
+        history: Array.isArray(parsed.history) ? parsed.history : []
+      });
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return getDefaultState();
-        const parsed = JSON.parse(raw) || {};
-        const def = getDefaultState();
-        const pSess = parsed.sessions || {};
-        const pA = pSess.A || {};
-        const pB = pSess.B || {};
-        return Object.assign({}, def, parsed, {
-          sessions: {
-            A: Object.assign({}, def.sessions.A, pA, {
-              exercises: Object.assign({}, def.sessions.A.exercises, pA.exercises || {})
-            }),
-            B: Object.assign({}, def.sessions.B, pB, {
-              exercises: Object.assign({}, def.sessions.B.exercises, pB.exercises || {})
-            })
-          },
-          lastPerformance: parsed.lastPerformance || {},
-          history: Array.isArray(parsed.history) ? parsed.history : []
-        });
+        // Safety snapshot once before upgrading from v1
+        try {
+          if (!localStorage.getItem(BACKUP_MIGRATION_KEY)) {
+            localStorage.setItem(BACKUP_MIGRATION_KEY, raw);
+          }
+        } catch (e) {}
+        const parsed = JSON.parse(raw);
+        return normalizeState(parsed);
       } catch (e) {
         return getDefaultState();
       }
@@ -1213,6 +2032,10 @@
     let state = loadState();
     const expandedDescs = new Set();
     const expandedHistory = new Set();
+    let historyFilter = "ALL";
+    let selectedProgExId = null;
+    let selectedProgMetric = "maxWeight";
+    let selectedChartIdx = null;
 
     function saveState() {
       try {
@@ -1226,6 +2049,14 @@
       return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ru[key] || key;
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     // Timer logic
     let timerTotalSec = 90;
     let timerRemainingSec = 90;
@@ -1237,6 +2068,14 @@
       const m = pad2(Math.floor(s / 60));
       const r = pad2(s % 60);
       return `${m}:${r}`;
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      if (h > 0) return `${h}${state.lang === "ru" ? "ч" : "h"} ${m}${state.lang === "ru" ? "м" : "m"}`;
+      return `${m} ${state.lang === "ru" ? "мин" : "min"}`;
     }
 
     function beepFinished() {
@@ -1310,7 +2149,15 @@
       renderTimer();
     }
 
-    // Progression helper: check if last session hit maxReps on all sets
+    // Progression & Analytics Helpers
+    function estimate1RM(weight, reps) {
+      const w = Number(weight) || 0;
+      const r = Number(reps) || 0;
+      if (w <= 0 || r <= 0) return 0;
+      if (r === 1) return w;
+      return Math.round(w * (1 + r / 30) * 10) / 10;
+    }
+
     function shouldIncreaseWeight(ex, prev) {
       if (!prev || !Array.isArray(prev.sets) || prev.sets.length === 0) return false;
       return prev.sets.every((s) => Number(s.reps) >= ex.maxReps && Number(s.weight) > 0);
@@ -1318,9 +2165,161 @@
 
     function formatLastSummary(prev) {
       if (!prev || !Array.isArray(prev.sets) || prev.sets.length === 0) return "";
-      const w = prev.sets[0].weight || 0;
-      const repsStr = prev.sets.map((s) => s.reps).join("/");
-      return `${w} кг × ${repsStr}`;
+      const weights = prev.sets.map((s) => Number(s.weight) || 0);
+      const allSameW = weights.every((w) => w === weights[0]);
+      if (allSameW) {
+        return `${weights[0]} ${state.lang === "ru" ? "кг" : "kg"} × ${prev.sets.map((s) => s.reps).join("/")}`;
+      }
+      return prev.sets.map((s) => `${s.weight}×${s.reps}`).join(", ");
+    }
+
+    function getHistoricalMaxWeight(exId, exName) {
+      let best = 0;
+      const prev = state.lastPerformance[exId];
+      if (prev && Array.isArray(prev.sets)) {
+        prev.sets.forEach((s) => {
+          const w = Number(s.weight) || 0;
+          if (w > best) best = w;
+        });
+      }
+      (state.history || []).forEach((h) => {
+        (h.exercises || []).forEach((ex) => {
+          if (ex.id === exId || (exName && ex.name === exName)) {
+            (ex.sets || []).forEach((s) => {
+              if (s.done) {
+                const w = Number(s.weight) || 0;
+                if (w > best) best = w;
+              }
+            });
+          }
+        });
+      });
+      return best;
+    }
+
+    function getAllExerciseCatalog() {
+      const map = new Map();
+      const workouts = getAllWorkoutsMeta();
+      workouts.forEach((w) => {
+        w.exercises.forEach((ex) => {
+          if (!map.has(ex.id)) {
+            map.set(ex.id, {
+              id: ex.id,
+              name: getExText(ex, "name"),
+              rawName: ex.name,
+              workoutId: w.id,
+              workoutTitle: w.title
+            });
+          }
+        });
+      });
+      // Also include exercises present in history even if custom workout was deleted
+      (state.history || []).forEach((h) => {
+        (h.exercises || []).forEach((ex) => {
+          if (!map.has(ex.id)) {
+            map.set(ex.id, {
+              id: ex.id,
+              name: ex.name,
+              rawName: ex.name,
+              workoutId: h.workout,
+              workoutTitle: getWorkoutTitleById(h.workout, h.workoutTitle)
+            });
+          }
+        });
+      });
+      return Array.from(map.values());
+    }
+
+    function getExerciseHistorySeries(exId) {
+      const catalog = getAllExerciseCatalog();
+      const meta = catalog.find((c) => c.id === exId);
+      const matchName = meta ? meta.rawName : null;
+
+      const rows = [];
+      const sortedHist = [...(state.history || [])].sort((a, b) => (a.finishedAt || 0) - (b.finishedAt || 0));
+
+      sortedHist.forEach((h) => {
+        const found = (h.exercises || []).find((ex) => ex.id === exId || (matchName && ex.name === matchName));
+        if (!found) return;
+        const doneSets = (found.sets || []).filter((s) => s.done);
+        if (doneSets.length === 0) return;
+
+        let maxWeight = 0;
+        let est1rm = 0;
+        let volume = 0;
+        let totalReps = 0;
+
+        doneSets.forEach((s) => {
+          const w = Number(s.weight) || 0;
+          const r = Number(s.reps) || 0;
+          if (w > maxWeight) maxWeight = w;
+          const e1 = estimate1RM(w, r);
+          if (e1 > est1rm) est1rm = e1;
+          volume += w * r;
+          totalReps += r;
+        });
+
+        rows.push({
+          dateMs: h.finishedAt,
+          workout: h.workout,
+          maxWeight,
+          est1rm,
+          volume: Math.round(volume),
+          totalReps,
+          sets: doneSets,
+          note: found.note || ""
+        });
+      });
+
+      // If no history rows yet, fallback to lastPerformance if present
+      if (rows.length === 0 && state.lastPerformance && state.lastPerformance[exId]) {
+        const lp = state.lastPerformance[exId];
+        const sets = lp.sets || [];
+        if (sets.length > 0) {
+          let maxWeight = 0, est1rm = 0, volume = 0, totalReps = 0;
+          sets.forEach((s) => {
+            const w = Number(s.weight) || 0;
+            const r = Number(s.reps) || 0;
+            if (w > maxWeight) maxWeight = w;
+            const e1 = estimate1RM(w, r);
+            if (e1 > est1rm) est1rm = e1;
+            volume += w * r;
+            totalReps += r;
+          });
+          rows.push({
+            dateMs: lp.finishedAt || Date.now(),
+            workout: meta ? meta.workoutId : "",
+            maxWeight,
+            est1rm,
+            volume: Math.round(volume),
+            totalReps,
+            sets,
+            note: ""
+          });
+        }
+      }
+
+      // Mark PR rows chronologically
+      let runningMaxW = 0;
+      let runningMax1RM = 0;
+      rows.forEach((r) => {
+        const isPrW = r.maxWeight > 0 && r.maxWeight > runningMaxW;
+        const isPr1 = r.est1rm > 0 && r.est1rm > runningMax1RM;
+        if (r.maxWeight > runningMaxW) runningMaxW = r.maxWeight;
+        if (r.est1rm > runningMax1RM) runningMax1RM = r.est1rm;
+        r.isPR = isPrW || isPr1;
+      });
+
+      return rows;
+    }
+
+    function getWorkoutTitleById(id, fallbackTitle) {
+      if (fallbackTitle) return fallbackTitle;
+      const m = BUILTIN_WORKOUT_META[id];
+      if (m) return state.lang === "en" ? m.titleEn : m.titleRu;
+      const cw = (state.customWorkouts || []).find((w) => w.id === id);
+      if (cw) return cw.name;
+      return `${state.lang === "en" ? "Workout" : "Тренировка"} ${id}`;
     }
 
     function renderI18n() {
@@ -1328,9 +2327,34 @@
         el.textContent = t(el.dataset.i18n);
       });
       document.getElementById("langToggle").textContent = state.lang === "ru" ? "EN" : "RU";
-      document.getElementById("rulesList").innerHTML = RULES_RU.map((r) => `<li>${r}</li>`).join("");
-      document.getElementById("progText1").textContent = PROG_RU_1;
-      document.getElementById("progText2").textContent = PROG_RU_2;
+      const rules = state.lang === "en" ? RULES_EN : RULES_RU;
+      document.getElementById("rulesList").innerHTML = rules.map((r) => `<li>${r}</li>`).join("");
+      document.getElementById("progText1").textContent = state.lang === "en" ? PROG_EN_1 : PROG_RU_1;
+      document.getElementById("progText2").textContent = state.lang === "en" ? PROG_EN_2 : PROG_RU_2;
+      renderScheduleGrid();
+    }
+
+    function renderScheduleGrid() {
+      const mode = state.rotationMode || "AB";
+      const seq = mode.split("");
+      const rows = [];
+      let idx = 0;
+      for (let w = 1; w <= 4; w++) {
+        const d1 = seq[idx++ % seq.length];
+        const d2 = seq[idx++ % seq.length];
+        const d3 = seq[idx++ % seq.length];
+        rows.push(`<div class="sched-cell">${w}</div><div class="sched-cell">${d1}</div><div class="sched-cell">${d2}</div><div class="sched-cell">${d3}</div>`);
+      }
+      document.getElementById("schedGrid").innerHTML = `
+        <div class="sched-cell sched-head">${t("colWeek")}</div>
+        <div class="sched-cell sched-head">${t("colMon")}</div>
+        <div class="sched-cell sched-head">${t("colWed")}</div>
+        <div class="sched-cell sched-head">${t("colFri")}</div>
+        ${rows.join("")}
+      `;
+      document.querySelectorAll("#rotationModeBtns [data-rot]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.rot === mode);
+      });
     }
 
     function renderTabs() {
@@ -1338,19 +2362,46 @@
         btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
       });
       document.getElementById("view-workout").classList.toggle("hidden", state.activeTab !== "workout");
+      document.getElementById("view-progress").classList.toggle("hidden", state.activeTab !== "progress");
       document.getElementById("view-history").classList.toggle("hidden", state.activeTab !== "history");
       document.getElementById("view-guide").classList.toggle("hidden", state.activeTab !== "guide");
     }
 
     function renderWorkout() {
-      const type = state.activeWorkout;
-      const session = state.sessions[type];
-      const list = PROGRAM[type];
+      const workouts = getAllWorkoutsMeta();
+      let activeMeta = workouts.find((w) => w.id === state.activeWorkout);
+      if (!activeMeta) {
+        state.activeWorkout = "A";
+        activeMeta = workouts[0];
+      }
 
-      document.getElementById("btnWorkoutA").classList.toggle("active", type === "A");
-      document.getElementById("btnWorkoutB").classList.toggle("active", type === "B");
-      document.getElementById("nextBadgeA").classList.toggle("hidden", state.suggestedNext !== "A");
-      document.getElementById("nextBadgeB").classList.toggle("hidden", state.suggestedNext !== "B");
+      const switchEl = document.getElementById("workoutSwitch");
+      switchEl.innerHTML = workouts.map((w) => {
+        const isActive = w.id === state.activeWorkout;
+        const isNext = w.id === state.suggestedNext;
+        const subText = state.lang === "en"
+          ? `${w.exCount} ex • ${w.setCount} sets`
+          : `${w.exCount} упр. • ${w.setCount} подх.`;
+        return `
+          <button class="ab-btn ${isActive ? "active" : ""}" data-select-workout="${escapeHtml(w.id)}">
+            <div class="ab-btn-title">
+              <span>${escapeHtml(w.title)}</span>
+              ${isNext ? `<span class="ab-tag next-badge">${t("nextTag")}</span>` : ""}
+              ${w.isCustom ? `<span class="ab-tag custom-badge">${t("customTag")}</span>` : (w.tag === "NEW" ? `<span class="ab-tag new-badge">NEW</span>` : "")}
+            </div>
+            <div class="ab-btn-sub">${escapeHtml(w.desc)}</div>
+            <div class="ab-btn-sub" style="margin-top:2px;opacity:0.85;">${subText}</div>
+          </button>
+        `;
+      }).join("");
+
+      const delWorkoutBtn = document.getElementById("deleteCustomWorkoutBtn");
+      delWorkoutBtn.classList.toggle("hidden", !activeMeta.isCustom);
+
+      const type = activeMeta.id;
+      const session = state.sessions[type] || createDefaultWorkoutState(activeMeta.exercises);
+      state.sessions[type] = session;
+      const list = activeMeta.exercises;
 
       const warmupBox = document.getElementById("warmupBox");
       warmupBox.classList.toggle("checked", !!session.warmupDone);
@@ -1361,6 +2412,9 @@
       let totalVolume = 0;
 
       list.forEach((ex) => {
+        if (!session.exercises[ex.id]) {
+          session.exercises[ex.id] = { done: false, note: "", sets: createDefaultSets(ex) };
+        }
         const exState = session.exercises[ex.id];
         exState.sets.forEach((s) => {
           totalSets += 1;
@@ -1380,8 +2434,22 @@
         ? `Тоннаж: ${Math.round(totalVolume)} кг`
         : `Volume: ${Math.round(totalVolume)} kg`;
 
+      const durEl = document.getElementById("sessionDurationText");
+      if (session.startedAt) {
+        const elapsedSec = Math.max(0, Math.floor((Date.now() - session.startedAt) / 1000));
+        durEl.textContent = `⏱ ${formatDuration(elapsedSec)}`;
+      } else {
+        durEl.textContent = "";
+      }
+
       const container = document.getElementById("exerciseList");
+      if (list.length === 0) {
+        container.innerHTML = `<div class="card empty-state">${state.lang === "ru" ? "В этой тренировке пока нет упражнений. Нажмите «+ Добавить упражнение» ниже." : "No exercises in this workout yet. Tap '+ Add exercise' below."}</div>`;
+        return;
+      }
+
       container.innerHTML = "";
+      const extraIds = new Set((state.extraExercises[type] || []).map((x) => x.id));
 
       list.forEach((ex, idx) => {
         const exState = session.exercises[ex.id];
@@ -1392,6 +2460,11 @@
         const lastText = formatLastSummary(prev);
         const descOpen = expandedDescs.has(ex.id);
 
+        const histBest = getHistoricalMaxWeight(ex.id, ex.name);
+        const todayMax = exState.sets.reduce((mx, s) => s.done ? Math.max(mx, Number(s.weight) || 0) : mx, 0);
+        const hitNewPR = histBest > 0 && todayMax > histBest;
+        const isUserAdded = activeMeta.isCustom || extraIds.has(ex.id);
+
         const card = document.createElement("article");
         card.className = "ex-card" + (isDone ? " ex-done" : "");
 
@@ -1399,22 +2472,23 @@
           <div class="ex-head">
             <div class="ex-num">${isDone ? "✓" : idx + 1}</div>
             <div class="ex-main">
-              <h3 class="ex-title">${ex.name}</h3>
+              <h3 class="ex-title">${escapeHtml(getExText(ex, "name"))}</h3>
               <div class="ex-meta">
                 <span class="badge badge-target">${ex.sets} × ${ex.minReps}–${ex.maxReps}</span>
-                <span class="badge">${Math.floor(ex.restSec / 60)}:${pad2(ex.restSec % 60)} ${state.lang === "ru" ? "отдых" : "rest"}</span>
-                ${lastText ? `<span class="badge badge-prev">${t("lastPrefix")} ${lastText}</span>` : ""}
+                <span class="badge">${Math.floor((ex.restSec || 90) / 60)}:${pad2((ex.restSec || 90) % 60)} ${state.lang === "ru" ? "отдых" : "rest"}</span>
+                ${lastText ? `<span class="badge badge-prev">${t("lastPrefix")} ${escapeHtml(lastText)}</span>` : ""}
                 ${canLevelUp ? `<span class="badge badge-up">${t("increaseHint")}</span>` : ""}
+                ${hitNewPR ? `<span class="badge badge-pr">${t("newPrHint")}</span>` : ""}
               </div>
-              <button class="ex-desc-toggle" data-action="toggle-desc" data-id="${ex.id}">
+              <button class="ex-desc-toggle" data-action="toggle-desc" data-id="${escapeHtml(ex.id)}">
                 ${descOpen ? "▾" : "▸"} ${t("technique")}
               </button>
               <div class="ex-desc ${descOpen ? "open" : ""}">
-                <div style="font-weight:600;color:#fff;margin-bottom:4px;">${ex.muscles}</div>
-                <div>${ex.desc}</div>
+                <div style="font-weight:600;color:#fff;margin-bottom:4px;">${escapeHtml(getExText(ex, "muscles"))}</div>
+                <div>${escapeHtml(getExText(ex, "desc"))}</div>
               </div>
             </div>
-            <button class="ex-toggle-done ${isDone ? "done" : ""}" data-action="toggle-ex-done" data-id="${ex.id}">
+            <button class="ex-toggle-done ${isDone ? "done" : ""}" data-action="toggle-ex-done" data-id="${escapeHtml(ex.id)}">
               ${isDone ? t("doneBadge") : t("markDone")}
             </button>
           </div>
@@ -1431,32 +2505,34 @@
               <div class="set-row ${s.done ? "set-done" : ""}">
                 <div class="set-idx">${sIdx + 1}</div>
                 <div class="stepper">
-                  <button class="step-btn" data-action="step-weight" data-id="${ex.id}" data-sidx="${sIdx}" data-delta="-2.5">−</button>
+                  <button class="step-btn" data-action="step-weight" data-id="${escapeHtml(ex.id)}" data-sidx="${sIdx}" data-delta="-2.5">−</button>
                   <input class="num-input" type="number" step="0.5" min="0" inputmode="decimal"
-                    value="${s.weight}" data-action="input-weight" data-id="${ex.id}" data-sidx="${sIdx}" />
-                  <button class="step-btn" data-action="step-weight" data-id="${ex.id}" data-sidx="${sIdx}" data-delta="2.5">+</button>
+                    value="${s.weight}" data-action="input-weight" data-id="${escapeHtml(ex.id)}" data-sidx="${sIdx}" />
+                  <button class="step-btn" data-action="step-weight" data-id="${escapeHtml(ex.id)}" data-sidx="${sIdx}" data-delta="2.5">+</button>
                 </div>
                 <div class="stepper">
-                  <button class="step-btn" data-action="step-reps" data-id="${ex.id}" data-sidx="${sIdx}" data-delta="-1">−</button>
+                  <button class="step-btn" data-action="step-reps" data-id="${escapeHtml(ex.id)}" data-sidx="${sIdx}" data-delta="-1">−</button>
                   <input class="num-input" type="number" step="1" min="0" inputmode="numeric"
-                    value="${s.reps}" data-action="input-reps" data-id="${ex.id}" data-sidx="${sIdx}" />
-                  <button class="step-btn" data-action="step-reps" data-id="${ex.id}" data-sidx="${sIdx}" data-delta="1">+</button>
+                    value="${s.reps}" data-action="input-reps" data-id="${escapeHtml(ex.id)}" data-sidx="${sIdx}" />
+                  <button class="step-btn" data-action="step-reps" data-id="${escapeHtml(ex.id)}" data-sidx="${sIdx}" data-delta="1">+</button>
                 </div>
-                <select class="rir-select" data-action="select-rir" data-id="${ex.id}" data-sidx="${sIdx}">
+                <select class="rir-select" data-action="select-rir" data-id="${escapeHtml(ex.id)}" data-sidx="${sIdx}">
                   ${["0", "1", "2", "3", "4+"].map((opt) => `<option value="${opt}" ${String(s.rir) === opt ? "selected" : ""}>${opt}</option>`).join("")}
                 </select>
-                <button class="set-check-btn ${s.done ? "checked" : ""}" data-action="toggle-set" data-id="${ex.id}" data-sidx="${sIdx}">✓</button>
+                <button class="set-check-btn ${s.done ? "checked" : ""}" data-action="toggle-set" data-id="${escapeHtml(ex.id)}" data-sidx="${sIdx}">✓</button>
               </div>
             `).join("")}
           </div>
 
           <div class="ex-foot">
             <div class="mini-actions">
-              <button class="mini-btn" data-action="add-set" data-id="${ex.id}">${t("addSet")}</button>
-              ${exState.sets.length > 1 ? `<button class="mini-btn" data-action="del-set" data-id="${ex.id}">${t("delSet")}</button>` : ""}
+              <button class="mini-btn" data-action="add-set" data-id="${escapeHtml(ex.id)}">${t("addSet")}</button>
+              ${exState.sets.length > 1 ? `<button class="mini-btn" data-action="del-set" data-id="${escapeHtml(ex.id)}">${t("delSet")}</button>` : ""}
+              ${prev && prev.sets && prev.sets.length > 0 ? `<button class="mini-btn" data-action="copy-last" data-id="${escapeHtml(ex.id)}">${t("copyLast")}</button>` : ""}
+              ${isUserAdded ? `<button class="mini-btn btn-danger" data-action="remove-ex" data-id="${escapeHtml(ex.id)}">${t("delEx")}</button>` : ""}
             </div>
             <input class="note-input" type="text" placeholder="${t("notePh")}"
-              value="${escapeHtml(exState.note || "")}" data-action="input-note" data-id="${ex.id}" />
+              value="${escapeHtml(exState.note || "")}" data-action="input-note" data-id="${escapeHtml(ex.id)}" />
           </div>
         `;
 
@@ -1464,44 +2540,418 @@
       });
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    // SVG Line Chart Generator (zero dependencies)
+    function buildSvgChart(points, valueKey, unitLabel, colorHex, activePointIdx) {
+      if (!points || points.length === 0) {
+        return `<div class="empty-state" style="padding:18px 10px;">${state.lang === "ru" ? "Пока нет сохранённых данных для графика. Завершите тренировку, чтобы увидеть динамику." : "No saved data yet. Finish a workout to see your progress chart."}</div>`;
+      }
+
+      const gradId = "chartGrad_" + String(colorHex).replace(/[^a-zA-Z0-9]/g, "");
+      const W = 560;
+      const H = 170;
+      const padL = 42;
+      const padR = 16;
+      const padT = 18;
+      const padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const vals = points.map((p) => Number(p[valueKey]) || 0);
+      let minV = Math.min(...vals);
+      let maxV = Math.max(...vals);
+      if (minV === maxV) {
+        minV = Math.max(0, minV - 5);
+        maxV = maxV + 5;
+      } else {
+        const span = maxV - minV;
+        minV = Math.max(0, minV - span * 0.12);
+        maxV = maxV + span * 0.15;
+      }
+
+      const coords = points.map((p, i) => {
+        const x = points.length === 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW;
+        const val = Number(p[valueKey]) || 0;
+        const norm = (val - minV) / (maxV - minV || 1);
+        const y = padT + plotH - norm * plotH;
+        return { x, y, val, point: p, idx: i };
+      });
+
+      const lineD = coords.map((c, i) => `${i === 0 ? "M" : "L"} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+      const areaD = coords.length > 1
+        ? `${lineD} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+        : "";
+
+      const gridLines = [0, 0.5, 1].map((frac) => {
+        const y = padT + plotH * (1 - frac);
+        const v = minV + (maxV - minV) * frac;
+        const vLabel = Math.round(v * 10) / 10;
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+          <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" fill="#93a1b8" font-size="10.5" text-anchor="end">${vLabel}</text>
+        `;
+      }).join("");
+
+      const xLabels = coords.filter((_, i) => i === 0 || i === coords.length - 1 || (coords.length > 4 && i === Math.floor(coords.length / 2))).map((c) => {
+        const dStr = new Date(c.point.dateMs).toLocaleDateString(state.lang === "ru" ? "ru-RU" : "en-US", { day: "2-digit", month: "2-digit" });
+        return `<text x="${c.x.toFixed(1)}" y="${H - 6}" fill="#93a1b8" font-size="10.5" text-anchor="middle">${dStr}</text>`;
+      }).join("");
+
+      const activeIdx = (activePointIdx !== null && activePointIdx !== undefined && activePointIdx >= 0 && activePointIdx < coords.length)
+        ? activePointIdx
+        : coords.length - 1;
+
+      const dots = coords.map((c) => {
+        const isSel = c.idx === activeIdx;
+        const isPR = c.point.isPR;
+        const r = isSel ? 6 : (isPR ? 5 : 4);
+        const fill = isPR ? "#22c55e" : colorHex;
+        return `
+          <g style="cursor:pointer;" data-chart-idx="${c.idx}">
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="14" fill="transparent" />
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${isSel ? "#fff" : "#0b0f17"}" stroke-width="${isSel ? 2.5 : 1.5}" />
+          </g>
+        `;
+      }).join("");
+
+      const sel = coords[activeIdx];
+      const selDate = new Date(sel.point.dateMs).toLocaleDateString(state.lang === "ru" ? "ru-RU" : "en-US", {
+        day: "2-digit", month: "short", year: "numeric"
+      });
+      const setsInfo = sel.point.sets
+        ? sel.point.sets.map((s) => `${s.weight}×${s.reps}`).join(", ")
+        : (sel.point.note || "");
+
+      return `
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${colorHex}" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="${colorHex}" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          ${areaD ? `<path d="${areaD}" fill="url(#${gradId})" />` : ""}
+          ${coords.length > 1 ? `<path d="${lineD}" fill="none" stroke="${colorHex}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ""}
+          ${xLabels}
+          ${dots}
+        </svg>
+        <div class="chart-point-info">
+          <span><strong>${selDate}:</strong> ${sel.val} ${unitLabel} ${sel.point.isPR ? "🏆" : ""}</span>
+          <span style="color:var(--text-muted);">${escapeHtml(setsInfo)}</span>
+        </div>
+      `;
+    }
+
+    function computeStreakAndTotals() {
+      const hist = state.history || [];
+      const totalWorkouts = hist.length;
+      const totalVolume = hist.reduce((sum, h) => sum + (Number(h.volume) || 0), 0);
+      const totalSets = hist.reduce((sum, h) => sum + (Number(h.doneSets) || 0), 0);
+
+      const now = new Date();
+      const thirtyDaysAgo = now.getTime() - 30 * 86400000;
+      const last30Count = hist.filter((h) => (h.finishedAt || 0) >= thirtyDaysAgo).length;
+
+      // Active days map YYYY-MM-DD -> workout ids
+      const dayMap = new Map();
+      hist.forEach((h) => {
+        const d = new Date(h.finishedAt);
+        const key = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        if (!dayMap.has(key)) dayMap.set(key, []);
+        dayMap.get(key).push(h);
+      });
+
+      // Count total PR milestones across all exercises
+      const catalog = getAllExerciseCatalog();
+      let prCount = 0;
+      catalog.forEach((c) => {
+        const series = getExerciseHistorySeries(c.id);
+        prCount += series.filter((r) => r.isPR).length;
+      });
+
+      // Weekly streak (consecutive ISO weeks with >= 1 workout)
+      const weekKey = (ms) => {
+        const d = new Date(ms);
+        const day = (d.getDay() + 6) % 7;
+        d.setDate(d.getDate() - day);
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      };
+      const trainedWeeks = new Set(hist.map((h) => weekKey(h.finishedAt)));
+      let weekStreak = 0;
+      let cursor = new Date();
+      if (!trainedWeeks.has(weekKey(cursor.getTime()))) {
+        cursor.setDate(cursor.getDate() - 7);
+      }
+      while (trainedWeeks.has(weekKey(cursor.getTime()))) {
+        weekStreak += 1;
+        cursor.setDate(cursor.getDate() - 7);
+      }
+
+      return { totalWorkouts, totalVolume, totalSets, last30Count, dayMap, prCount, weekStreak };
+    }
+
+    function renderProgress() {
+      const stats = computeStreakAndTotals();
+      const kpiEl = document.getElementById("progressKpis");
+      const volText = stats.totalVolume >= 10000
+        ? `${(stats.totalVolume / 1000).toFixed(1)} ${state.lang === "ru" ? "т" : "t"}`
+        : `${Math.round(stats.totalVolume)} ${state.lang === "ru" ? "кг" : "kg"}`;
+
+      kpiEl.innerHTML = `
+        <div class="kpi-box">
+          <div class="kpi-val">${stats.totalWorkouts}</div>
+          <div class="kpi-label">${state.lang === "ru" ? "Всего тренировок" : "Total Workouts"}</div>
+          <div class="kpi-delta delta-up">${stats.last30Count} ${state.lang === "ru" ? "за 30 дн." : "in 30d"}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">${volText}</div>
+          <div class="kpi-label">${state.lang === "ru" ? "Общий тоннаж" : "Total Volume"}</div>
+          <div class="kpi-delta" style="color:var(--text-muted);">${stats.totalSets} ${state.lang === "ru" ? "подходов" : "sets"}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">${stats.weekStreak} ${state.lang === "ru" ? "нед." : "wk"}</div>
+          <div class="kpi-label">${state.lang === "ru" ? "Серия недель" : "Week Streak"}</div>
+          <div class="kpi-delta delta-up">${stats.dayMap.size} ${state.lang === "ru" ? "акт. дней" : "active days"}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">🏆 ${stats.prCount}</div>
+          <div class="kpi-label">${state.lang === "ru" ? "Рекордов (PR)" : "Personal Records"}</div>
+          <div class="kpi-delta" style="color:var(--text-muted);">${(state.bodyMetrics || []).length} ${state.lang === "ru" ? "замеров веса" : "weigh-ins"}</div>
+        </div>
+      `;
+
+      document.getElementById("streakLabel").textContent = stats.weekStreak > 0
+        ? `🔥 ${stats.weekStreak} ${state.lang === "ru" ? "нед. подряд" : "wk streak"}`
+        : (state.lang === "ru" ? "Начните серию!" : "Start a streak!");
+
+      // 12-week Heatmap (aligned Monday -> Sunday)
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const todayKey = `${today.getFullYear()}-${pad2(today.getMonth() + 1)}-${pad2(today.getDate())}`;
+      const dayOfWeek = (today.getDay() + 6) % 7; // Mon=0 .. Sun=6
+      const endSunday = new Date(today);
+      endSunday.setDate(today.getDate() + (6 - dayOfWeek));
+      const startMonday = new Date(endSunday);
+      startMonday.setDate(endSunday.getDate() - (12 * 7 - 1));
+
+      const cells = [];
+      for (let i = 0; i < 12 * 7; i++) {
+        const d = new Date(startMonday);
+        d.setDate(startMonday.getDate() + i);
+        const key = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        const entries = stats.dayMap.get(key) || [];
+        const isToday = key === todayKey;
+        const isFuture = d.getTime() > today.getTime();
+        let typeCls = "";
+        if (entries.length > 0) {
+          const w = entries[0].workout;
+          typeCls = ["A", "B", "C", "D", "E"].includes(w) ? `type-${w}` : "type-custom";
+        }
+        const tipText = entries.length > 0
+          ? `${key}: ${entries.map((e) => getWorkoutTitleById(e.workout, e.workoutTitle) + " (" + Math.round(e.volume) + " kg)").join(", ")}`
+          : key;
+        cells.push(`<div class="hm-cell ${typeCls} ${isToday ? "today" : ""}" style="${isFuture ? "opacity:0.35;" : ""}" data-hm-tip="${escapeHtml(tipText)}" title="${escapeHtml(tipText)}"></div>`);
+      }
+      document.getElementById("heatmapGrid").innerHTML = cells.join("");
+
+      document.getElementById("heatmapLegend").innerHTML = `
+        <span class="hm-leg-item"><span class="hm-dot" style="background:#3b82f6;"></span>A</span>
+        <span class="hm-leg-item"><span class="hm-dot" style="background:#22c55e;"></span>B</span>
+        <span class="hm-leg-item"><span class="hm-dot" style="background:#a855f7;"></span>C</span>
+        <span class="hm-leg-item"><span class="hm-dot" style="background:#f59e0b;"></span>D</span>
+        <span class="hm-leg-item"><span class="hm-dot" style="background:#06b6d4;"></span>E</span>
+        <span class="hm-leg-item"><span class="hm-dot" style="background:#ec4899;"></span>${t("customTag")}</span>
+      `;
+
+      // Exercise Selector
+      const catalog = getAllExerciseCatalog();
+      const selectEl = document.getElementById("progExSelect");
+      if (!selectedProgExId || !catalog.some((c) => c.id === selectedProgExId)) {
+        // Prefer an exercise that already has data
+        const withData = catalog.find((c) => getExerciseHistorySeries(c.id).length > 0);
+        selectedProgExId = withData ? withData.id : (catalog[0] ? catalog[0].id : null);
+      }
+
+      selectEl.innerHTML = catalog.map((c) => {
+        const count = getExerciseHistorySeries(c.id).length;
+        return `<option value="${escapeHtml(c.id)}" ${c.id === selectedProgExId ? "selected" : ""}>[${escapeHtml(c.workoutId)}] ${escapeHtml(c.name)} ${count > 0 ? `(${count})` : ""}</option>`;
+      }).join("");
+
+      // Metric tabs
+      document.querySelectorAll("#progMetricTabs [data-metric]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.metric === selectedProgMetric);
+      });
+
+      renderExerciseProgressDetail();
+      renderBodyMetrics();
+    }
+
+    function renderExerciseProgressDetail() {
+      const sumEl = document.getElementById("progExSummary");
+      const chartBox = document.getElementById("progChartBox");
+      const listEl = document.getElementById("progExHistory");
+
+      if (!selectedProgExId) {
+        sumEl.innerHTML = "";
+        chartBox.innerHTML = "";
+        listEl.innerHTML = "";
+        return;
+      }
+
+      const series = getExerciseHistorySeries(selectedProgExId);
+      const unitKg = state.lang === "ru" ? "кг" : "kg";
+      const unitReps = state.lang === "ru" ? "повт." : "reps";
+
+      if (series.length > 0) {
+        const bestW = Math.max(...series.map((s) => s.maxWeight));
+        const best1RM = Math.max(...series.map((s) => s.est1rm));
+        const bestVol = Math.max(...series.map((s) => s.volume));
+        const firstW = series[0].maxWeight;
+        const lastW = series[series.length - 1].maxWeight;
+        const deltaW = Math.round((lastW - firstW) * 10) / 10;
+
+        sumEl.innerHTML = `
+          <div class="kpi-box">
+            <div class="kpi-val">${bestW} ${unitKg}</div>
+            <div class="kpi-label">${state.lang === "ru" ? "Рекорд веса" : "Best Weight"}</div>
+            <div class="kpi-delta ${deltaW >= 0 ? "delta-up" : "delta-down"}">${deltaW >= 0 ? "+" : ""}${deltaW} ${unitKg} ${state.lang === "ru" ? "с 1-й" : "since 1st"}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">${best1RM} ${unitKg}</div>
+            <div class="kpi-label">${state.lang === "ru" ? "Лучший 1ПМ" : "Best Est. 1RM"}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">${bestVol} ${unitKg}</div>
+            <div class="kpi-label">${state.lang === "ru" ? "Макс. тоннаж" : "Best Volume"}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">${series.length}</div>
+            <div class="kpi-label">${state.lang === "ru" ? "Сессий" : "Sessions"}</div>
+          </div>
+        `;
+      } else {
+        sumEl.innerHTML = "";
+      }
+
+      const metricCfg = {
+        maxWeight: { unit: unitKg, color: "#4f8cff" },
+        est1rm: { unit: unitKg, color: "#22c55e" },
+        volume: { unit: unitKg, color: "#a855f7" },
+        totalReps: { unit: unitReps, color: "#f59e0b" }
+      }[selectedProgMetric] || { unit: unitKg, color: "#4f8cff" };
+
+      chartBox.innerHTML = buildSvgChart(series, selectedProgMetric, metricCfg.unit, metricCfg.color, selectedChartIdx);
+
+      if (series.length === 0) {
+        listEl.innerHTML = "";
+        return;
+      }
+
+      listEl.innerHTML = [...series].reverse().map((r) => {
+        const dStr = new Date(r.dateMs).toLocaleDateString(state.lang === "ru" ? "ru-RU" : "en-US", {
+          day: "2-digit", month: "short", year: "numeric"
+        });
+        const setsStr = r.sets.map((s) => `${s.weight}×${s.reps}`).join(", ");
+        return `
+          <div class="prog-log-row">
+            <div>
+              <strong>${dStr}</strong> ${r.isPR ? `<span class="badge badge-pr">🏆 PR</span>` : ""}
+              <div style="color:var(--text-muted);font-size:12px;">${escapeHtml(setsStr)}</div>
+              ${r.note ? `<div style="color:#8ab4ff;font-size:11.5px;">📝 ${escapeHtml(r.note)}</div>` : ""}
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-weight:700;">${r.maxWeight} ${unitKg}</div>
+              <div style="font-size:11.5px;color:var(--text-muted);">${r.volume} ${unitKg}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBodyMetrics() {
+      const list = [...(state.bodyMetrics || [])].sort((a, b) => a.dateMs - b.dateMs);
+      const chartBox = document.getElementById("bodyChartBox");
+      const listEl = document.getElementById("bodyMetricsList");
+      const unitKg = state.lang === "ru" ? "кг" : "kg";
+
+      if (list.length > 0) {
+        chartBox.classList.remove("hidden");
+        const pts = list.map((m) => ({
+          dateMs: m.dateMs,
+          weight: m.weight,
+          note: m.note || "",
+          isPR: false
+        }));
+        chartBox.innerHTML = buildSvgChart(pts, "weight", unitKg, "#06b6d4", null);
+      } else {
+        chartBox.classList.add("hidden");
+        chartBox.innerHTML = "";
+      }
+
+      if (list.length === 0) {
+        listEl.innerHTML = `<div class="empty-state" style="padding:12px;">${state.lang === "ru" ? "Пока нет записей веса тела." : "No body weight logs yet."}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = [...list].reverse().map((m) => {
+        const dStr = new Date(m.dateMs).toLocaleDateString(state.lang === "ru" ? "ru-RU" : "en-US", {
+          day: "2-digit", month: "short", year: "numeric"
+        });
+        return `
+          <div class="prog-log-row">
+            <div>
+              <strong>${m.weight} ${unitKg}</strong> • <span style="color:var(--text-muted);">${dStr}</span>
+              ${m.note ? `<div style="font-size:12px;color:var(--text-muted);">${escapeHtml(m.note)}</div>` : ""}
+            </div>
+            <button class="mini-btn btn-danger" data-del-body="${escapeHtml(m.id)}">✕</button>
+          </div>
+        `;
+      }).join("");
     }
 
     function renderHistory() {
+      const filtersEl = document.getElementById("historyFilters");
+      const workouts = getAllWorkoutsMeta();
+      const filterOpts = [{ id: "ALL", label: state.lang === "ru" ? "Все" : "All" }, ...workouts.map((w) => ({ id: w.id, label: w.id.length <= 2 ? w.id : w.title }))];
+      filtersEl.innerHTML = filterOpts.map((f) => `
+        <button class="mini-btn ${historyFilter === f.id ? "active" : ""}" data-hist-filter="${escapeHtml(f.id)}">${escapeHtml(f.label)}</button>
+      `).join("");
+
       const box = document.getElementById("historyList");
-      if (!state.history || state.history.length === 0) {
+      const allHist = state.history || [];
+      const filtered = historyFilter === "ALL" ? allHist : allHist.filter((h) => h.workout === historyFilter);
+
+      if (filtered.length === 0) {
         box.innerHTML = `<div class="card empty-state">${t("emptyHist")}</div>`;
         return;
       }
 
-      box.innerHTML = state.history.map((item) => {
+      box.innerHTML = filtered.map((item) => {
         const dt = new Date(item.finishedAt);
         const dateStr = dt.toLocaleString(state.lang === "ru" ? "ru-RU" : "en-US", {
           day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
         });
         const isOpen = expandedHistory.has(item.id);
+        const wTitle = getWorkoutTitleById(item.workout, item.workoutTitle);
+        const durStr = item.durationSec ? ` • ⏱ ${formatDuration(item.durationSec)}` : "";
+
         return `
           <div class="hist-item">
             <div class="hist-top">
               <div>
-                <div class="hist-title">${item.workout === "A" ? t("workoutA") : t("workoutB")} • ${item.doneSets}/${item.totalSets} ${state.lang === "ru" ? "подх." : "sets"}</div>
-                <div class="hist-meta">${dateStr} • ${state.lang === "ru" ? "Тоннаж" : "Vol"}: ${Math.round(item.volume)} ${state.lang === "ru" ? "кг" : "kg"}</div>
+                <div class="hist-title">${escapeHtml(wTitle)} • ${item.doneSets}/${item.totalSets} ${state.lang === "ru" ? "подх." : "sets"}</div>
+                <div class="hist-meta">${dateStr}${durStr} • ${state.lang === "ru" ? "Тоннаж" : "Vol"}: ${Math.round(item.volume)} ${state.lang === "ru" ? "кг" : "kg"}</div>
               </div>
               <div style="display:flex;gap:6px;">
-                <button class="mini-btn" data-hist-toggle="${item.id}">${isOpen ? "▴" : "▾"}</button>
-                <button class="mini-btn btn-danger" data-hist-del="${item.id}">✕</button>
+                <button class="mini-btn" data-hist-toggle="${escapeHtml(item.id)}">${isOpen ? "▴" : "▾"}</button>
+                <button class="mini-btn btn-danger" data-hist-del="${escapeHtml(item.id)}">✕</button>
               </div>
             </div>
             <div class="hist-details ${isOpen ? "open" : ""}">
-              ${item.exercises.map((ex) => `
+              ${(item.exercises || []).map((ex) => `
                 <div style="margin-bottom:6px;">
-                  <strong>${ex.name}:</strong>
-                  ${ex.sets.filter((s) => s.done).map((s) => `${s.weight}×${s.reps} (RIR ${s.rir})`).join(", ") || "—"}
+                  <strong>${escapeHtml(ex.name)}:</strong>
+                  ${(ex.sets || []).filter((s) => s.done).map((s) => `${s.weight}×${s.reps} (RIR ${s.rir})`).join(", ") || "—"}
                   ${ex.note ? `<div style="color:var(--text-muted);font-size:12px;">📝 ${escapeHtml(ex.note)}</div>` : ""}
                 </div>
               `).join("")}
@@ -1513,13 +2963,25 @@
 
     function ensureSessionStarted() {
       const s = state.sessions[state.activeWorkout];
-      if (!s.startedAt) s.startedAt = Date.now();
+      if (s && !s.startedAt) s.startedAt = Date.now();
+    }
+
+    function getNextRotationWorkout(currentId) {
+      const mode = state.rotationMode || "AB";
+      const seq = mode.split("");
+      const idx = seq.indexOf(currentId);
+      if (idx === -1) return seq[0];
+      return seq[(idx + 1) % seq.length];
     }
 
     function finishCurrentWorkout() {
-      const type = state.activeWorkout;
+      const workouts = getAllWorkoutsMeta();
+      const activeMeta = workouts.find((w) => w.id === state.activeWorkout);
+      if (!activeMeta) return;
+
+      const type = activeMeta.id;
       const session = state.sessions[type];
-      const list = PROGRAM[type];
+      const list = activeMeta.exercises;
 
       let totalSets = 0;
       let doneSets = 0;
@@ -1528,6 +2990,7 @@
 
       for (const ex of list) {
         const exState = session.exercises[ex.id];
+        if (!exState) continue;
         const clonedSets = exState.sets.map((s) => Object.assign({}, s));
         clonedSets.forEach((s) => {
           totalSets += 1;
@@ -1547,14 +3010,10 @@
 
         snapshotExercises.push({
           id: ex.id,
-          name: ex.name,
+          name: getExText(ex, "name"),
           note: exState.note || "",
           sets: clonedSets
         });
-
-        // Reset done flags for next session, keep weights/reps/notes
-        exState.done = false;
-        exState.sets.forEach((s) => { s.done = false; });
       }
 
       if (doneSets === 0) {
@@ -1564,10 +3023,22 @@
         return;
       }
 
+      // Reset done flags for next session, keep weights/reps/notes
+      for (const ex of list) {
+        const exState = session.exercises[ex.id];
+        if (!exState) continue;
+        exState.done = false;
+        exState.sets.forEach((s) => { s.done = false; });
+      }
+
+      const durationSec = session.startedAt ? Math.max(60, Math.floor((Date.now() - session.startedAt) / 1000)) : null;
+
       state.history.unshift({
         id: "w_" + Date.now(),
         workout: type,
+        workoutTitle: activeMeta.title,
         finishedAt: Date.now(),
+        durationSec,
         warmupDone: !!session.warmupDone,
         totalSets,
         doneSets,
@@ -1577,10 +3048,11 @@
 
       session.warmupDone = false;
       session.startedAt = null;
-      const nextType = type === "A" ? "B" : "A";
+      const nextType = getNextRotationWorkout(type);
       state.suggestedNext = nextType;
       state.activeWorkout = nextType;
-      state.activeTab = "history";
+      state.activeTab = "progress";
+      selectedChartIdx = null;
 
       saveState();
       renderAll();
@@ -1590,33 +3062,34 @@
       renderI18n();
       renderTabs();
       renderWorkout();
+      renderProgress();
       renderHistory();
       renderTimer();
     }
 
-    // Event wiring
+    // Tabs
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeTab = btn.dataset.tab;
         saveState();
         renderTabs();
+        if (state.activeTab === "progress") renderProgress();
+        if (state.activeTab === "history") renderHistory();
       });
     });
 
+    // Language toggle
     document.getElementById("langToggle").addEventListener("click", () => {
       state.lang = state.lang === "ru" ? "en" : "ru";
       saveState();
       renderAll();
     });
 
-    document.getElementById("btnWorkoutA").addEventListener("click", () => {
-      state.activeWorkout = "A";
-      saveState();
-      renderWorkout();
-    });
-
-    document.getElementById("btnWorkoutB").addEventListener("click", () => {
-      state.activeWorkout = "B";
+    // Workout switching via delegation
+    document.getElementById("workoutSwitch").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-select-workout]");
+      if (!btn) return;
+      state.activeWorkout = btn.dataset.selectWorkout;
       saveState();
       renderWorkout();
     });
@@ -1634,14 +3107,16 @@
       saveState();
     });
 
+    // Exercise List Actions
     document.getElementById("exerciseList").addEventListener("click", (e) => {
       const target = e.target.closest("[data-action]");
       if (!target) return;
       const action = target.dataset.action;
       const id = target.dataset.id;
       const sIdx = Number(target.dataset.sidx);
-      const exMeta = PROGRAM[state.activeWorkout].find((x) => x.id === id);
-      const exState = state.sessions[state.activeWorkout].exercises[id];
+      const exList = getExercisesForWorkout(state.activeWorkout, state.customWorkouts, state.extraExercises);
+      const exMeta = exList.find((x) => x.id === id);
+      const exState = state.sessions[state.activeWorkout] && state.sessions[state.activeWorkout].exercises[id];
       if (!exState) return;
 
       if (action === "toggle-desc") {
@@ -1662,7 +3137,7 @@
         setObj.done = !setObj.done;
         exState.done = exState.sets.every((s) => s.done);
         if (setObj.done && state.autoTimer && exMeta) {
-          startTimer(exMeta.restSec);
+          startTimer(exMeta.restSec || 90);
         }
         saveState();
         renderWorkout();
@@ -1693,6 +3168,32 @@
           saveState();
           renderWorkout();
         }
+      } else if (action === "copy-last") {
+        const prev = state.lastPerformance[id];
+        if (prev && Array.isArray(prev.sets) && prev.sets.length > 0) {
+          exState.sets = prev.sets.map((s) => ({
+            weight: Number(s.weight) || 0,
+            reps: Number(s.reps) || 10,
+            rir: s.rir || "2",
+            done: false
+          }));
+          exState.done = false;
+          saveState();
+          renderWorkout();
+        }
+      } else if (action === "remove-ex") {
+        const msg = state.lang === "ru" ? "Удалить это упражнение из тренировки?" : "Remove this exercise from workout?";
+        if (!confirm(msg)) return;
+        const cw = (state.customWorkouts || []).find((w) => w.id === state.activeWorkout);
+        if (cw) {
+          cw.exercises = (cw.exercises || []).filter((x) => x.id !== id);
+        }
+        if (state.extraExercises[state.activeWorkout]) {
+          state.extraExercises[state.activeWorkout] = state.extraExercises[state.activeWorkout].filter((x) => x.id !== id);
+        }
+        delete state.sessions[state.activeWorkout].exercises[id];
+        saveState();
+        renderWorkout();
       }
     });
 
@@ -1734,6 +3235,7 @@
 
     document.getElementById("checkAllBtn").addEventListener("click", () => {
       const s = state.sessions[state.activeWorkout];
+      ensureSessionStarted();
       s.warmupDone = true;
       Object.keys(s.exercises).forEach((k) => {
         const ex = s.exercises[k];
@@ -1746,6 +3248,13 @@
 
     document.getElementById("resetCurrentBtn").addEventListener("click", () => {
       const s = state.sessions[state.activeWorkout];
+      const anyDone = s.warmupDone || Object.values(s.exercises).some((ex) => ex.sets.some((st) => st.done));
+      if (anyDone) {
+        const msg = state.lang === "ru"
+          ? "Сбросить отметки текущей тренировки? (История и сохранённый прогресс не пострадают)"
+          : "Reset current session checkmarks? (Saved history and progress are kept)";
+        if (!confirm(msg)) return;
+      }
       s.warmupDone = false;
       s.startedAt = null;
       Object.keys(s.exercises).forEach((k) => {
@@ -1757,7 +3266,173 @@
       renderWorkout();
     });
 
-    // History actions
+    // Custom Workout & Add Exercise Modals
+    document.getElementById("openNewWorkoutBtn").addEventListener("click", () => {
+      document.getElementById("newWorkoutName").value = "";
+      document.getElementById("newWorkoutDesc").value = "";
+      document.getElementById("newWorkoutModal").classList.remove("hidden");
+    });
+
+    document.getElementById("closeNewWorkoutModal").addEventListener("click", () => {
+      document.getElementById("newWorkoutModal").classList.add("hidden");
+    });
+
+    document.getElementById("createWorkoutSaveBtn").addEventListener("click", () => {
+      const name = document.getElementById("newWorkoutName").value.trim();
+      const desc = document.getElementById("newWorkoutDesc").value.trim();
+      if (!name) {
+        alert(state.lang === "ru" ? "Введите название тренировки" : "Enter workout name");
+        return;
+      }
+      const id = "cw_" + Date.now();
+      state.customWorkouts.push({ id, name, desc, exercises: [] });
+      state.sessions[id] = createDefaultWorkoutState([]);
+      state.activeWorkout = id;
+      document.getElementById("newWorkoutModal").classList.add("hidden");
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("deleteCustomWorkoutBtn").addEventListener("click", () => {
+      const msg = state.lang === "ru"
+        ? "Удалить эту свою тренировку? (Уже сохранённая история останется)"
+        : "Delete this custom workout? (Saved history is preserved)";
+      if (!confirm(msg)) return;
+      const wid = state.activeWorkout;
+      state.customWorkouts = (state.customWorkouts || []).filter((w) => w.id !== wid);
+      delete state.sessions[wid];
+      state.activeWorkout = "A";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("openAddExBtn").addEventListener("click", () => {
+      document.getElementById("addExName").value = "";
+      document.getElementById("addExSets").value = "3";
+      document.getElementById("addExMinReps").value = "8";
+      document.getElementById("addExMaxReps").value = "12";
+      document.getElementById("addExRest").value = "120";
+      document.getElementById("addExMuscles").value = "";
+      document.getElementById("addExDesc").value = "";
+      document.getElementById("addExModal").classList.remove("hidden");
+    });
+
+    document.getElementById("closeAddExModal").addEventListener("click", () => {
+      document.getElementById("addExModal").classList.add("hidden");
+    });
+
+    document.getElementById("saveAddExBtn").addEventListener("click", () => {
+      const name = document.getElementById("addExName").value.trim();
+      if (!name) {
+        alert(state.lang === "ru" ? "Введите название упражнения" : "Enter exercise name");
+        return;
+      }
+      const sets = Math.max(1, Math.min(12, parseInt(document.getElementById("addExSets").value || "3", 10)));
+      const minReps = Math.max(1, parseInt(document.getElementById("addExMinReps").value || "8", 10));
+      const maxReps = Math.max(minReps, parseInt(document.getElementById("addExMaxReps").value || "12", 10));
+      const restSec = Math.max(15, parseInt(document.getElementById("addExRest").value || "120", 10));
+      const muscles = document.getElementById("addExMuscles").value.trim() || (state.lang === "ru" ? "Различные группы" : "Target muscles");
+      const desc = document.getElementById("addExDesc").value.trim() || (state.lang === "ru" ? "Контролируемая техника, ориентир RIR 2–3." : "Controlled form, target RIR 2–3.");
+
+      const newEx = {
+        id: "ex_" + Date.now(),
+        name,
+        sets,
+        minReps,
+        maxReps,
+        restSec,
+        muscles,
+        desc
+      };
+
+      const wid = state.activeWorkout;
+      const cw = (state.customWorkouts || []).find((w) => w.id === wid);
+      if (cw) {
+        cw.exercises.push(newEx);
+      } else {
+        if (!state.extraExercises[wid]) state.extraExercises[wid] = [];
+        state.extraExercises[wid].push(newEx);
+      }
+
+      state.sessions[wid].exercises[newEx.id] = {
+        done: false,
+        note: "",
+        sets: createDefaultSets(newEx)
+      };
+
+      document.getElementById("addExModal").classList.add("hidden");
+      saveState();
+      renderAll();
+    });
+
+    // Progress Events
+    document.getElementById("progExSelect").addEventListener("change", (e) => {
+      selectedProgExId = e.target.value;
+      selectedChartIdx = null;
+      renderExerciseProgressDetail();
+    });
+
+    document.getElementById("progMetricTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-metric]");
+      if (!btn) return;
+      selectedProgMetric = btn.dataset.metric;
+      document.querySelectorAll("#progMetricTabs [data-metric]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.metric === selectedProgMetric);
+      });
+      renderExerciseProgressDetail();
+    });
+
+    document.getElementById("progChartBox").addEventListener("click", (e) => {
+      const pt = e.target.closest("[data-chart-idx]");
+      if (!pt) return;
+      selectedChartIdx = Number(pt.dataset.chartIdx);
+      renderExerciseProgressDetail();
+    });
+
+    document.getElementById("heatmapGrid").addEventListener("click", (e) => {
+      const cell = e.target.closest("[data-hm-tip]");
+      if (!cell) return;
+      const tipEl = document.getElementById("heatmapTip");
+      tipEl.textContent = cell.dataset.hmTip;
+      tipEl.classList.remove("hidden");
+    });
+
+    document.getElementById("addBodyMetricBtn").addEventListener("click", () => {
+      const wVal = parseFloat(document.getElementById("bodyWeightInput").value);
+      if (!wVal || wVal < 20 || wVal > 350) {
+        alert(state.lang === "ru" ? "Введите корректный вес тела (кг)" : "Enter a valid body weight (kg)");
+        return;
+      }
+      const note = document.getElementById("bodyNoteInput").value.trim();
+      state.bodyMetrics.push({
+        id: "bm_" + Date.now(),
+        dateMs: Date.now(),
+        weight: Math.round(wVal * 10) / 10,
+        note
+      });
+      document.getElementById("bodyWeightInput").value = "";
+      document.getElementById("bodyNoteInput").value = "";
+      saveState();
+      renderProgress();
+    });
+
+    document.getElementById("bodyMetricsList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-del-body]");
+      if (!btn) return;
+      const bid = btn.dataset.delBody;
+      state.bodyMetrics = (state.bodyMetrics || []).filter((m) => m.id !== bid);
+      saveState();
+      renderProgress();
+    });
+
+    // History Actions
+    document.getElementById("historyFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-hist-filter]");
+      if (!btn) return;
+      historyFilter = btn.dataset.histFilter;
+      renderHistory();
+    });
+
     document.getElementById("historyList").addEventListener("click", (e) => {
       const toggleBtn = e.target.closest("[data-hist-toggle]");
       if (toggleBtn) {
@@ -1769,21 +3444,38 @@
       }
       const delBtn = e.target.closest("[data-hist-del]");
       if (delBtn) {
+        const msg = state.lang === "ru" ? "Удалить эту запись из истории?" : "Delete this workout from history?";
+        if (!confirm(msg)) return;
         const hid = delBtn.dataset.histDel;
         state.history = state.history.filter((h) => h.id !== hid);
         saveState();
         renderHistory();
+        renderProgress();
       }
     });
 
     document.getElementById("clearHistoryBtn").addEventListener("click", () => {
       if (state.history.length === 0) return;
+      const msg = state.lang === "ru"
+        ? "Точно очистить ВСЮ историю тренировок? Это действие нельзя отменить."
+        : "Are you sure you want to clear ALL workout history? This cannot be undone.";
+      if (!confirm(msg)) return;
       state.history = [];
       saveState();
       renderHistory();
+      renderProgress();
     });
 
-    // Backup export/import
+    // Rotation mode selector
+    document.getElementById("rotationModeBtns").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-rot]");
+      if (!btn) return;
+      state.rotationMode = btn.dataset.rot;
+      saveState();
+      renderScheduleGrid();
+    });
+
+    // Backup export/import (supports old v1 & new v2 backups seamlessly)
     document.getElementById("exportBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1806,9 +3498,12 @@
         try {
           const imported = JSON.parse(reader.result);
           if (imported && imported.sessions && imported.sessions.A && imported.sessions.B) {
-            state = imported;
+            state = normalizeState(imported);
             saveState();
             renderAll();
+            alert(state.lang === "ru" ? "Бэкап успешно восстановлен!" : "Backup restored successfully!");
+          } else {
+            alert("Invalid backup structure.");
           }
         } catch (err) {
           alert("Invalid JSON backup file.");
